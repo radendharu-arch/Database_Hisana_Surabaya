@@ -49,6 +49,7 @@ body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f-body);-webkit-t
 svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .num,.code,td.n{font-variant-numeric:tabular-nums}
 :is(input,select,button,a,.item,.near,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.item:focus-visible,.rowb:focus-visible{outline-offset:-2px}
 
 /* app bar */
 .bar{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--bar-ink);
@@ -82,14 +83,12 @@ svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-widt
 input[type=search],input[type=password],input[type=text],select{font:inherit;width:100%;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink)}
 .field input{padding-left:36px}
 select{appearance:auto}
-.stat{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:12px;padding:0 2px}
+.stat{align-items:center;min-height:26px;display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:12px;padding:0 2px}
 .stat b{color:var(--ink);font-weight:600}
 #list{overflow:auto;flex:1;padding:6px;overscroll-behavior:contain}
-.item{display:flex;gap:11px;align-items:center;padding:9px 10px;border-radius:11px;cursor:pointer;border:1px solid transparent;min-width:0}
+.item{display:flex;gap:11px;align-items:center;padding:5px 10px;min-height:48px;border-radius:10px;cursor:pointer;border:1px solid transparent;min-width:0}
 .item:hover{background:var(--surface2)}
 .item[aria-selected=true]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
-.av{width:36px;height:36px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12.5px;flex:none;letter-spacing:.02em}
-.item[aria-selected=true] .av{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .item .t{min-width:0}
 .item b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item small{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:12px;min-width:0}
@@ -117,7 +116,6 @@ a{color:var(--accent)}
 .seg button{font:inherit;font-weight:600;font-size:13px;border:0;background:transparent;color:var(--mute);height:32px;padding:0 14px;border-radius:8px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:18px}
-.hero .av{width:56px;height:56px;border-radius:15px;font-size:19px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .hero-main{flex:1 1 260px;min-width:0}
 h2{margin:0 0 6px;font-size:21px;line-height:1.25;letter-spacing:-.015em;font-weight:700;overflow-wrap:anywhere;text-wrap:balance}
 .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -132,7 +130,7 @@ h2{margin:0 0 6px;font-size:21px;line-height:1.25;letter-spacing:-.015em;font-we
 .kv{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:9px 14px}
 .kv>:nth-child(odd){color:var(--mute)}
 .kv>*{overflow-wrap:anywhere}
-.docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tablewrap{overflow-x:auto;margin:0 -4px}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -140,12 +138,6 @@ tr:last-child td{border-bottom:0}
 th{color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
 .role{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
 .role.ka{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.pf{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;display:grid;gap:8px;align-content:start}
-.pf header{display:flex;align-items:center;gap:8px;font-weight:700}
-.pf header i{width:10px;height:10px;border-radius:50%;display:block}
-.pf .nm{font-size:13px;overflow-wrap:anywhere}
-.pf .id{font-family:var(--f-mono);font-size:12px;color:var(--mute);overflow-wrap:anywhere}
 .sens{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px}
 .sens form{display:flex;gap:8px;flex-wrap:wrap}
 .sens input{flex:1 1 180px;width:auto;letter-spacing:.25em}
@@ -153,6 +145,92 @@ th{color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;l
 .val{font-family:var(--f-mono);font-size:13px}
 .legend{color:var(--mute);font-size:12px}
 iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11px;margin-top:12px;background:var(--surface2);display:block}
+
+/* online food: satu baris per platform */
+.olist{display:grid}
+.orow{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.orow:first-child{padding-top:0}
+.orow:last-child{border-bottom:0;padding-bottom:0}
+.orow .pn{display:flex;align-items:center;gap:8px;font-weight:700}
+.orow .pn i{width:10px;height:10px;border-radius:50%;flex:none}
+.orow .nm{overflow-wrap:anywhere}
+.orow .id{font-family:var(--f-mono);font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.onone{color:var(--mute);font-size:13px;padding-top:10px}
+.olist+.onone{border-top:1px solid var(--line);margin-top:10px}
+
+/* kelengkapan data */
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.filters select{text-overflow:ellipsis}
+.linkbtn{font:inherit;font-weight:600;border:0;background:none;color:var(--accent);padding:4px 0 4px 8px;cursor:pointer}
+.warnb{display:inline-block;background:var(--warn-soft);color:var(--warn);font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
+.item .t{flex:1}
+.miss{flex:1 1 100%;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px}
+
+/* ringkasan */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{padding:14px 16px;color:var(--mute);font-size:12.5px}
+.tile b{display:block;color:var(--ink);font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.homegrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+.sec .sub{margin:-6px 0 8px;color:var(--mute);font-size:12.5px}
+.rowb{font:inherit;color:inherit;text-align:left;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 6px;min-height:44px;display:grid;gap:12px;align-items:center;cursor:pointer}
+.rowb:last-child{border-bottom:0}
+.rowb:hover{background:var(--surface2)}
+.rowb.kc{grid-template-columns:minmax(0,1fr) 112px 86px}
+.rowb.fl{grid-template-columns:minmax(0,1fr) auto}
+.rowb .nmk{min-width:0;font-weight:600;overflow-wrap:anywhere}
+.rowb .nmk small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.rowb .r{text-align:right;font-variant-numeric:tabular-nums}
+.meter{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:12.5px}
+.meter i{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden;display:block}
+.meter i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ok);border-radius:99px}
+@media(max-width:1100px){.homegrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .rowb.kc{grid-template-columns:minmax(0,1fr) 92px 78px;gap:10px}
+  .orow{grid-template-columns:minmax(0,1fr) auto;gap:1px 12px}
+  .orow .ob{grid-column:1;grid-row:2}
+  .orow .oa{grid-column:2;grid-row:1/3}
+  .orow .oa .pnm{display:none}
+}
+
+/* salin per data */
+.cpi{width:30px;height:30px;margin:-5px 0 -5px 2px;border:0;border-radius:8px;background:none;color:var(--mute);display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}
+.cpi:hover{background:var(--surface2);color:var(--ink)}
+.cpi.ok{color:var(--ok)}
+.item .why{color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col{display:grid;gap:14px;align-content:start;min-width:0}
+
+/* lompat bagian dan gerai sebelumnya/berikutnya */
+.topnav{position:sticky;top:calc(var(--barh,55px) + 16px);z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px;min-width:0}
+.topnav .seg{border:0;flex:none}
+.dnav{display:flex;align-items:center;gap:8px;flex:1 1 440px;min-width:0}
+.jump{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--mute);height:34px;padding:0 11px;border-radius:9px;cursor:pointer;flex:none}
+.jump button:hover{background:var(--surface2);color:var(--ink)}
+.jump button[aria-current]{color:var(--accent);background:var(--accent-soft)}
+.step{display:flex;align-items:center;gap:4px;flex:none;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.step .btn{width:36px;padding:0;justify-content:center}
+#detail .sec{scroll-margin-top:calc(var(--barh,55px) + var(--topn,52px) + 28px)}
+
+/* peta: satu warna per kacab; lingkaran angka menunjukkan porsi tiap kacab */
+.clus{border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 5px rgba(17,24,39,.35)}
+.clus span{width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;background:#fff;color:#111827;display:grid;place-items:center;font:700 12px/1 var(--f-body)}
+.mapleg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mapleg button{font:inherit;font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);cursor:pointer}
+.mapleg button:hover{border-color:var(--accent)}
+.mapleg button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.mapleg i{width:11px;height:11px;border-radius:50%;flex:none}
+
+/* data sensitif per kelompok */
+.sgrup{columns:2;column-gap:32px}
+.sgrup section{break-inside:avoid;padding-bottom:16px}
+.sgrup h4{margin:0 0 8px;font-size:13px;font-weight:700}
+.sbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.sbar .sisa{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+.sbar .sisa.habis{color:var(--bad);font-weight:700}
+@media(max-width:700px){.sgrup{columns:1}}
+.stat .urut{width:auto;flex:0 1 136px;min-width:0;height:30px;padding:0 6px;font-size:12px;border-radius:9px;text-overflow:ellipsis;margin-left:auto}
 
 /* peta */
 .maphead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px 0}
@@ -181,7 +259,7 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
 .near .dist{color:var(--accent);font-weight:700}
 /* isi popup marker */
 .pp{min-width:190px;color:#1b2230;font-size:13px;line-height:1.45}
-.pp .code{color:#1b2230}
+.pp .code{color:#1b2230;background:#f6f7fa;border-color:#e2e6ee}
 .pp a.b{display:inline-block;margin:8px 6px 0 0;padding:4px 11px;border-radius:8px;border:1px solid #c8102e;color:#c8102e;text-decoration:none;font-weight:600;font-size:12px}
 .pp a.b.p{background:#c8102e;color:#fff}
 
@@ -207,13 +285,35 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
   .app:not([data-view=list]) .side{display:none}
   .seg{display:none}
   #map{height:calc(100dvh - 400px);min-height:300px}
-  .nav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
+  /* ukuran nyaman untuk jempol; teks kolom isian 16px supaya iPhone tidak zoom sendiri */
+  input[type=search],input[type=password],input[type=text],select{height:44px;font-size:16px}
+  .btn,.btn.sm,.orow .oa .btn{height:44px}
+  .ibtn{width:40px;height:40px}
+  .bar-in{gap:6px}.brand{margin-left:4px}
+  .linkbtn{min-height:44px}
+  .topnav{display:none;top:calc(var(--barh,55px) + 8px)}
+  .app[data-view=detail] .topnav.ada{display:flex}
+  .dnav{flex-basis:100%}
+  .stat .urut{height:44px;font-size:16px}
+  .mapleg button{min-height:44px}
+  .cpi{width:44px;height:44px;margin:-12px 0}
+  .jump button{height:44px}.step .btn{width:44px}
+  td a.num{display:inline-block;padding:8px 0}
+  .nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);
     padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
   .nav button{font:inherit;font-size:11.5px;font-weight:600;border:0;background:transparent;color:var(--mute);display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:10px;cursor:pointer}
   .nav button svg{width:20px;height:20px}
   .nav button[aria-current=page]{color:var(--accent)}
 }
-@media(max-width:520px){.hero{padding:14px}.hero .av{width:46px;height:46px;font-size:16px}h2{font-size:18px}.sec{padding:14px}.geoform .btn span{display:none}}
+@media(max-width:520px){.hero{padding:14px}h2{font-size:18px}.sec{padding:14px}.geoform .btn span{display:none}}
+@media(max-width:520px){
+  #s-tim thead{display:none}
+  #s-tim tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  #s-tim tr:last-child{border-bottom:0}
+  #s-tim td{border:0;padding:0 4px;overflow-wrap:anywhere}
+  #s-tim td:nth-child(2){grid-row:2}
+  #s-tim td:nth-child(3){grid-column:2;grid-row:1/3}
+}
 @media(min-width:900px){.navonly{display:none}}
 @media (prefers-reduced-motion:no-preference){.item,.btn,.seg button,.ibtn,.near{transition:background-color .12s,border-color .12s,color .12s}}
 </style>
@@ -231,6 +331,10 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
     <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></symbol>
     <symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
@@ -258,23 +362,31 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
   </div>
 </header>
 
-<div class="app" id="app" data-view="detail">
+<div class="app" id="app" data-view="home">
   <div class="layout">
     <aside class="card side">
       <div class="side-head">
-        <div class="field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Cari kode, nama, alamat, kacab" aria-label="Cari gerai" autocomplete="off"></div>
-        <select id="fKacab" aria-label="Filter kacab"></select>
-        <div class="stat"><span id="statL"></span><span id="count"></span></div>
+        <div class="field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Cari gerai, kru, no. HP, alamat" aria-label="Cari gerai" autocomplete="off"></div>
+        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fData" aria-label="Filter kelengkapan data"></select></div>
+        <div class="stat"><span><span id="count"></span><button class="linkbtn" id="fClear" type="button" aria-label="Hapus filter" title="Hapus filter" hidden>Hapus</button></span><select class="urut" id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option><option value="x">Urut: paling kosong</option></select><button class="btn sm" id="xlsBtn" type="button" title="Unduh daftar yang sedang tampil ke Excel" hidden>Excel</button></div>
       </div>
       <div id="list" role="listbox" aria-label="Daftar gerai"></div>
     </aside>
 
     <main class="main" id="main">
+      <div class="card topnav" id="topnav">
       <div class="seg" role="group" aria-label="Tampilan">
-        <button id="tabDetail" type="button" aria-pressed="true"><svg class="i"><use href="#i-store"/></svg>Detail gerai</button>
+        <button id="tabHome" type="button" aria-pressed="true"><svg class="i"><use href="#i-home"/></svg>Ringkasan</button>
+        <button id="tabDetail" type="button" aria-pressed="false"><svg class="i"><use href="#i-store"/></svg>Detail gerai</button>
         <button id="tabMap" type="button" aria-pressed="false"><svg class="i"><use href="#i-map"/></svg>Peta sebaran</button>
       </div>
-      <section id="detail" class="main"></section>
+      <div class="dnav" id="dnav" hidden>
+        <div class="jump" role="group" aria-label="Lompat ke bagian"><button type="button" data-j="s-lok">Lokasi</button><button type="button" data-j="s-kon">Kontak</button><button type="button" data-j="s-tim">Tim</button><button type="button" data-j="s-onl">Online</button><button type="button" data-j="s-sen">Sensitif</button></div>
+        <div class="step"><span id="posTxt"></span><button class="btn" id="prevBtn" type="button" aria-label="Gerai sebelumnya" title="Gerai sebelumnya"><svg class="i"><use href="#i-prev"/></svg></button><button class="btn" id="nextBtn" type="button" aria-label="Gerai berikutnya" title="Gerai berikutnya"><svg class="i"><use href="#i-next"/></svg></button></div>
+      </div>
+      </div>
+      <section id="home" class="main"></section>
+      <section id="detail" class="main" hidden></section>
       <section id="mapView" class="card" hidden>
         <div class="maphead"><h3>Peta sebaran gerai</h3><span class="legend" id="plotInfo"></span></div>
         <div class="mapwrap">
@@ -287,7 +399,8 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
           <div class="neartop" id="nearTop"></div>
           <div class="nearlist" id="nearList"></div>
           <div id="map" role="application" aria-label="Peta sebaran gerai"></div>
-          <p class="legend" style="margin:10px 0 0">Ketik alamat (atau koordinat) lalu Cari: peta menandai lokasinya dan menampilkan 5 gerai terdekat. Klik titik gerai untuk lihat alamat, kontak, dan rute langsung di peta. Titik berdekatan digabung jadi angka; klik angkanya untuk memisah. Peta dan gerai terdekat mengikuti filter di daftar gerai.</p>
+          <div class="mapleg" id="mapLeg" role="group" aria-label="Warna per kacab, klik untuk menyaring"></div>
+          <p class="legend" style="margin:10px 0 0">Cari alamat untuk lihat 5 gerai terdekat. Klik titik untuk info gerai, klik angka untuk memperbesar.</p>
         </div>
       </section>
     </main>
@@ -295,6 +408,7 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
 </div>
 
 <nav class="nav" aria-label="Navigasi">
+  <button id="navHome" type="button"><svg class="i"><use href="#i-home"/></svg>Ringkasan</button>
   <button id="navList" type="button"><svg class="i"><use href="#i-list"/></svg>Daftar</button>
   <button id="navDetail" type="button"><svg class="i"><use href="#i-store"/></svg>Detail</button>
   <button id="navMap" type="button"><svg class="i"><use href="#i-map"/></svg>Peta</button>
@@ -337,8 +451,12 @@ const low=s=>String(s||'').toLowerCase();
 const isUrl=v=>/^https?:\/\//i.test(v||'');
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 const fmtPhone=p=>p?'0'+p.slice(2):'';
-const wa=p=>p?`<a href="https://wa.me/${esc(p)}" target="_blank" rel="noopener" class="num">${esc(fmtPhone(p))}</a>`:'<span class="muted">-</span>';
-const initials=n=>{const w=String(n||'').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/);return(((w[0]||'')[0]||'')+((w[1]||'')[0]||'')).toUpperCase()||'?'};
+const NIHIL='<span class="muted">Belum diisi</span>';
+const cpi=(v,apa)=>`<button class="cpi" type="button" data-cp="${esc(v)}" aria-label="Salin ${esc(apa)}" title="Salin ${esc(apa)}">${ic('copy')}</button>`;
+const wa=(p,apa)=>p?`<a href="https://wa.me/${esc(p)}" target="_blank" rel="noopener" class="num">${esc(fmtPhone(p))}</a>${cpi(fmtPhone(p),apa||'nomor')}`:NIHIL;
+/* HP: buka aplikasi email. Komputer: langsung ke tulis email di Gmail. */
+const mail=e=>{const u=encodeURIComponent(e);return matchMedia('(pointer:coarse)').matches?`href="mailto:${u.replace('%40','@')}"`:`href="https://mail.google.com/mail/?view=cm&fs=1&to=${u}" target="_blank" rel="noopener"`};
+
 
 let GERAI=[],idx={},sel=null,view='detail',lastSync=null,liveOk=false,failed=false;
 let accessCode='';try{accessCode=localStorage.getItem('hsr-code')||''}catch(e){}
@@ -356,17 +474,51 @@ let gateOn=false,hashPending=!!location.hash.slice(1);
   };
 })();
 
+/* ---------- kelengkapan data ----------
+   Daftar data yang wajib terisi. Hapus atau tambah baris di sini untuk mengubah aturan "belum lengkap".
+   TikTok Go, Qpon, dan ACI sengaja tidak dihitung. */
+const ada=v=>!/^[-\s]*$/.test(String(v==null?'':v));
+const CEK=[
+  ['al','Alamat',g=>ada(g.al)],
+  ['ll','Koordinat',g=>!!g.ll],
+  ['kc','Kacab',g=>ada(g.kc)],
+  ['hp','HP gerai',g=>ada(g.hp)],
+  ['em','Email',g=>ada(g.em)],
+  ['kwh','Jenis KWH',g=>g.ds?!!g.ds.kwh:ada(g.kwh)],
+  ['cv','CV',g=>g.ds?!!g.ds.cv:ada(g.cv)],
+  ['bs','Bank statement',g=>g.ds?!!g.ds.bs:isUrl(g.bs)],
+  ['lg','Legalitas',g=>g.ds?!!g.ds.lg:isUrl(g.lg)],
+  ['gmb','GMB',g=>isUrl(g.gmb)],
+  ['tm','Tim gerai',g=>!!(g.tm&&g.tm.length)],
+  ['gf','Link GoFood',g=>!!(g.on&&g.on.gf&&isUrl(g.on.gf[2]))],
+  ['gr','Link GrabFood',g=>!!(g.on&&g.on.gr&&isUrl(g.on.gr[2]))],
+  ['sf','Link ShopeeFood',g=>!!(g.on&&g.on.sf&&isUrl(g.on.sf[2]))]
+];
+let KOSONG={};                     /* kode gerai -> daftar baris CEK yang masih kosong */
+const kosong=g=>KOSONG[g.k]||[];
+const terisi=rows=>rows.length?Math.floor(100*(1-rows.reduce((a,g)=>a+kosong(g).length,0)/(rows.length*CEK.length))):0;
+
 /* ---------- data ---------- */
+let dataSig='',detailSig='';
 function setData(arr){
-  GERAI=arr;idx={};GERAI.forEach(g=>idx[low(g.k)]=g);
+  /* data sama dengan sebelumnya: jangan gambar ulang (PIN, peta, dan popup tetap utuh) */
+  const sig=JSON.stringify(arr);
+  if(arr.length&&sig===dataSig){renderMeta();return}
+  dataSig=sig;
+  GERAI=arr;idx={};KOSONG={};GERAI.forEach(g=>{idx[low(g.k)]=g;KOSONG[g.k]=CEK.filter(c=>!c[2](g))});
   const kacabs=[...new Set(GERAI.map(g=>g.kc).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  WARNA={};kacabs.forEach((k,i)=>{WARNA[k]=PALET[i]||`hsl(${Math.round(i*137.5)%360} 60% 42%)`});
   const cur=$('#fKacab').value;
   $('#fKacab').innerHTML=`<option value="">Semua kacab (${kacabs.length})</option>`+kacabs.map(k=>`<option value="${esc(k)}">${esc(k)} (${GERAI.filter(g=>g.kc===k).length})</option>`).join('');
   if(kacabs.includes(cur))$('#fKacab').value=cur;
+  const curD=$('#fData').value,nx=GERAI.filter(g=>kosong(g).length).length;
+  $('#fData').innerHTML=`<option value="">Semua data</option><option value="x">Belum lengkap (${nx})</option><option value="ok">Sudah lengkap (${GERAI.length-nx})</option><optgroup label="Yang kosong">`+CEK.map(c=>[c,GERAI.filter(g=>kosong(g).includes(c)).length]).filter(x=>x[1]||x[0][0]===curD).map(([c,n])=>`<option value="${c[0]}">${c[1]} (${n})</option>`).join('')+'</optgroup>';
+  $('#fData').value=curD;
   if(sel&&!idx[low(sel)])sel=null;
-  if(!sel&&hashPending){const hg=idx[location.hash.slice(1).toLowerCase()];if(hg){sel=hg.k;hashPending=false;if(view==='list')setView('detail')}}
-  $('#statL').innerHTML=GERAI.length?`<b>${GERAI.length}</b> gerai · <b>${kacabs.length}</b> kacab`:'';
-  renderMeta();renderList();renderDetail();renderNear();if(view==='map')drawMap(false);
+  if(!sel&&hashPending){const hg=idx[location.hash.slice(1).toLowerCase()];if(hg){sel=hg.k;hashPending=false;if(view!=='map')setView('detail')}}
+  renderMeta();renderList();renderHome();
+  const now=sel?idx[low(sel)]:null;if(!now||JSON.stringify(now)!==detailSig)renderDetail();
+  renderNear();if(view==='map')drawMap(false);
 }
 function hm(d){return d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':')}
 function renderMeta(){
@@ -405,7 +557,7 @@ async function loadLive(){
     }
     if(!j.ok||!Array.isArray(j.gerai))throw new Error(j.error||'respons tidak valid');
     liveOk=true;failed=false;lastSync=new Date();setData(j.gerai);
-  }catch(e){liveOk=false;failed=true;renderMeta();console.warn('sinkron gagal',e)}
+  }catch(e){liveOk=false;failed=true;renderMeta();if(!GERAI.length){renderList();renderHome()}console.warn('sinkron gagal',e)}
   finally{loading=false;$('#refreshBtn').disabled=false}
 }
 $('#gateForm').addEventListener('submit',async e=>{
@@ -431,28 +583,158 @@ setInterval(()=>{if(!document.hidden)loadLive()},REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lastSync&&Date.now()-lastSync>30000)loadLive()});
 
 /* ---------- daftar ---------- */
+const HP_TXT=p=>p?p+' '+fmtPhone(p):'';
+const dasar=g=>low([g.k,g.n,g.al,g.kc,g.id].join(' '));
+function lain(g){            /* [keterangan, teks yang dicari] di luar data dasar */
+  const o=g.on||{};
+  return [...(g.tm||[]).map(t=>[`${t[1]||'Tim'}: ${t[0]}`,t[0]+' '+HP_TXT(t[2])]),['HP gerai: '+fmtPhone(g.hp),HP_TXT(g.hp)],['HP kacab: '+fmtPhone(g.kp),HP_TXT(g.kp)],['Email: '+g.em,g.em],
+    ...['gf','gr','sf','tt'].filter(k=>o[k]).map(k=>[PF[k][0]+': '+(o[k][0]||o[k][1]),o[k][0]+' '+o[k][1]]),['Qpon: '+o.qp,o.qp],['ACI: '+o.aci,o.aci]];
+}
+function kunci(){
+  const q=low($('#q').value).trim();
+  return /^[+\d][\d\s().-]{6,}$/.test(q)?q.replace(/\D/g,''):q;    /* nomor HP boleh pakai spasi, strip, atau +62 */
+}
+const alasan=(g,q)=>!q||dasar(g).includes(q)?'':(lain(g).find(x=>low(x[1]).includes(q))||[''])[0];
 function filtered(){
-  const q=low($('#q').value).trim(),kc=$('#fKacab').value;
-  return GERAI.filter(g=>(!kc||g.kc===kc)&&(!q||low([g.k,g.n,g.al,g.kc,g.id].join(' ')).includes(q)));
+  const q=kunci(),kc=$('#fKacab').value,d=$('#fData').value;
+  const u=$('#fUrut').value,cmp=(a,b)=>String(a||'').localeCompare(String(b||''),'id',{numeric:true});
+  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!d||(d==='x'?kosong(g).length>0:d==='ok'?!kosong(g).length:kosong(g).some(c=>c[0]===d)))&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
+  return u==='n'?f.sort((a,b)=>cmp(a.n,b.n)):u==='k'?f.sort((a,b)=>cmp(a.k,b.k)):u==='x'?f.sort((a,b)=>kosong(b).length-kosong(a).length||cmp(a.n,b.n)):f;
 }
 function renderList(){
   const rows=filtered();
-  $('#count').textContent=GERAI.length?`${rows.length} tampil`:'';
+  const q=kunci();
+  $('#count').innerHTML=GERAI.length?(rows.length===GERAI.length?`<b>${rows.length}</b> gerai`:`<b>${rows.length}</b>/${GERAI.length} gerai`):'';
+  $('#xlsBtn').hidden=!rows.length;
+  $('#fClear').hidden=!($('#q').value||$('#fKacab').value||$('#fData').value);
   let h;
-  if(!GERAI.length)h=API_URL?(gateOn?'<div class="empty">Masukkan kode akses untuk melihat data.</div>':'<div class="empty">Memuat data dari Google Sheet...</div>'):'<div class="empty"><h3>Belum terhubung</h3>Isi <span class="code">API_URL</span> di file ini dengan alamat Web App Apps Script.</div>';
-  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="av" aria-hidden="true">${esc(initials(g.n))}</div><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)}</span></small></div></div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci atau kacab lain.</div>';
+  if(!GERAI.length)h=API_URL?(gateOn?'<div class="empty">Masukkan kode akses untuk melihat data.</div>':failed?'<div class="empty"><h3>Data gagal dimuat</h3>Cek koneksi, lalu tekan tombol muat ulang di atas.</div>':'<div class="empty">Memuat data dari Google Sheet...</div>'):'<div class="empty"><h3>Belum terhubung</h3>Isi <span class="code">API_URL</span> di file ini dengan alamat Web App Apps Script.</div>';
+  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)||'Kacab belum diisi'}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div>${kosong(g).length?`<span class="warnb" title="Belum diisi: ${esc(kosong(g).map(c=>c[1]).join(', '))}">${kosong(g).length} kosong</span>`:''}</div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
   $('#list').innerHTML=h;
+  renderPos();
 }
+/* posisi gerai di daftar yang sedang tampil; kalau gerai tidak ikut tersaring, pakai semua gerai */
+function urutan(){const f=filtered();return f.some(g=>g.k===sel)?f:GERAI}
+function renderPos(){
+  $('#dnav').hidden=!(view==='detail'&&sel&&idx[low(sel)]);$('#topnav').classList.toggle('ada',!$('#dnav').hidden);requestAnimationFrame(tandai);
+  if(!sel)return;
+  const u=urutan(),i=u.findIndex(g=>g.k===sel);
+  $('#posTxt').textContent=`${i+1}/${u.length}`;$('#prevBtn').disabled=i<=0;$('#nextBtn').disabled=i<0||i>=u.length-1;
+}
+function geser(n){
+  const u=urutan(),g=u[u.findIndex(x=>x.k===sel)+n];if(!g)return;
+  jKunci=false;pick(g.k);scrollTo(0,0);
+  const it=$('#list [aria-selected=true]');if(it&&it.offsetParent){const l=$('#list'),a=it.getBoundingClientRect(),b=l.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)l.scrollTop+=a.top-b.top-b.height/2}
+}
+$('#prevBtn').onclick=()=>geser(-1);$('#nextBtn').onclick=()=>geser(1);
+$('#dnav').addEventListener('click',e=>{
+  const b=e.target.closest('[data-j]');if(!b)return;const t=document.getElementById(b.dataset.j);
+  jKunci=true;aktif(b.dataset.j);
+  if(t)t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+/* bagian yang sedang dilihat; setelah tombol diklik, tanda bertahan sampai pengguna menggulir sendiri */
+let jKunci=false,jAktif='';
+function aktif(id){
+  if(id===jAktif)return;jAktif=id;
+  document.querySelectorAll('#dnav [data-j]').forEach(b=>{
+    if(b.dataset.j!==id){b.removeAttribute('aria-current');return}
+    b.setAttribute('aria-current','true');const w=b.parentElement;w.scrollLeft=b.offsetLeft-w.offsetLeft-(w.clientWidth-b.offsetWidth)/2;
+  });
+}
+function tandai(){
+  if(jKunci||$('#dnav').hidden)return;
+  const s=[...document.querySelectorAll('#detail .sec')];if(!s.length)return;
+  const garis=$('#topnav').getBoundingClientRect().bottom+40,de=document.documentElement;
+  const mentok=scrollY>0&&scrollY+innerHeight>=de.scrollHeight-4;
+  aktif((mentok?s[s.length-1]:s.find(x=>x.getBoundingClientRect().bottom>garis)||s[s.length-1]).id);
+}
+addEventListener('scroll',tandai,{passive:true});
+['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,()=>{jKunci=false},{passive:true}));
+const ukurBar=()=>{const st=document.documentElement.style;st.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');st.setProperty('--topn',$('#topnav').offsetHeight+'px')};
+ukurBar();addEventListener('resize',ukurBar);
+if(window.ResizeObserver)new ResizeObserver(ukurBar).observe($('#topnav'));
 $('#list').addEventListener('click',e=>{const it=e.target.closest('.item');if(it)pick(it.dataset.k)});
 $('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('item')){e.preventDefault();pick(e.target.dataset.k)}});
 function onFilter(){renderList();if(view==='map'){renderNear();drawMap(true)}}
 $('#q').addEventListener('input',onFilter);
 $('#fKacab').addEventListener('change',onFilter);
+$('#fData').addEventListener('change',onFilter);
+try{$('#fUrut').value=localStorage.getItem('hsr-urut')||''}catch(e){}
+if($('#fUrut').selectedIndex<0)$('#fUrut').value='';
+$('#fUrut').addEventListener('change',()=>{try{localStorage.setItem('hsr-urut',$('#fUrut').value)}catch(e){}renderList();$('#list').scrollTop=0});
+function setFilter(kc,d){$('#q').value='';$('#fKacab').value=kc;$('#fData').value=d;onFilter();$('#list').scrollTop=0}
+$('#fClear').onclick=()=>setFilter('','');
+
+/* ---------- unduh Excel (.xlsx) dari daftar yang sedang tampil ---------- */
+function buatXlsx(baris,lebar){
+  const enc=new TextEncoder(),x=v=>esc(String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,''));
+  const kol=i=>i<26?String.fromCharCode(65+i):kol(Math.floor(i/26)-1)+kol(i%26);
+  const ujung=kol(baris[0].length-1)+baris.length,H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/',S=M+'spreadsheetml/2006/main',R=M+'officeDocument/2006/relationships',P=M+'package/2006/';
+  const isi=baris.map((b,r)=>`<row r="${r+1}">`+b.map((v,c)=>{const a=`r="${kol(c)}${r+1}" s="${r?2:1}"`;return typeof v==='number'?`<c ${a}><v>${v}</v></c>`:`<c ${a} t="inlineStr"><is><t xml:space="preserve">${x(v==null?'':v)}</t></is></c>`}).join('')+'</row>').join('');
+  const berkas=[
+    ['[Content_Types].xml',`${H}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+    ['_rels/.rels',`${H}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',`${H}<workbook xmlns="${S}" xmlns:r="${R}"><sheets><sheet name="Gerai" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Gerai!$A$1:$${ujung.replace(/(\d+)/,'$$$1')}</definedName></definedNames></workbook>`],
+    ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',`${H}<styleSheet xmlns="${S}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC8102E"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>`],
+    ['xl/worksheets/sheet1.xml',`${H}<worksheet xmlns="${S}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${lebar.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${isi}</sheetData><autoFilter ref="A1:${ujung}"/></worksheet>`]
+  ];
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+  const crc=u=>{let c=~0;for(const b of u)c=T[(c^b)&255]^(c>>>8);return ~c>>>0};
+  const le=(...p)=>{const a=[];p.forEach(([v,n])=>{for(let i=0;i<n;i++)a.push((v>>>(8*i))&255)});return new Uint8Array(a)};
+  const lokal=[],pusat=[];let pos=0,uk=0;
+  for(const [nm,t] of berkas){
+    const n=enc.encode(nm),d=enc.encode(t),umum=[[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[crc(d),4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    const h=le([0x04034b50,4],...umum),c=le([0x02014b50,4],[20,2],...umum,[0,2],[0,2],[0,2],[0,4],[pos,4]);
+    lokal.push(h,n,d);pusat.push(c,n);pos+=h.length+n.length+d.length;uk+=c.length+n.length;
+  }
+  return new Blob([...lokal,...pusat,le([0x06054b50,4],[0,2],[0,2],[berkas.length,2],[berkas.length,2],[uk,4],[pos,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+$('#xlsBtn').onclick=()=>{
+  const rows=filtered();if(!rows.length)return;
+  const l=(g,k)=>g.on&&g.on[k]&&isUrl(g.on[k][2])?g.on[k][2]:'';
+  /* data sensitif (KWH, CV, bank statement, legalitas, PIN, dll.) sengaja tidak ikut */
+  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood','Jumlah kosong','Data belum diisi'],
+    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf'),kosong(g).length,kosong(g).map(c=>c[1]).join(', ')])];
+  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28,14,46]));
+  a.href=u;a.download=`Data_Gerai_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}_${rows.length}_gerai.xlsx`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+};
+
+/* ---------- ringkasan ---------- */
+function renderHome(){
+  const el=$('#home');
+  if(!GERAI.length){
+    el.innerHTML=`<div class="card welcome"><img class="wbanner" src="${BANNER}" alt="Hisana Fried Chicken" width="1000" height="250">${gateOn?'':failed?'<div class="empty"><h3>Data gagal dimuat</h3>Cek koneksi internet, lalu coba lagi.<div style="margin-top:14px"><button class="btn pri" type="button" data-reload>'+ic('refresh')+'Muat ulang</button></div></div>':'<div class="empty">Memuat data...</div>'}</div>`;
+    return;
+  }
+  const n=GERAI.length,nx=GERAI.filter(g=>kosong(g).length).length;
+  const per={};GERAI.forEach(g=>(per[g.kc||'']=per[g.kc||'']||[]).push(g));
+  const ks=Object.entries(per).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+  const fs=CEK.map(c=>[c,GERAI.filter(g=>kosong(g).includes(c)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  el.innerHTML=`<div class="tiles">
+    <div class="card tile"><b>${n}</b>Total gerai</div>
+    <div class="card tile"><b>${ks.filter(k=>k[0]).length}</b>Kacab</div>
+    <div class="card tile"><b>${n-nx}</b>Gerai sudah lengkap</div>
+    <div class="card tile"><b>${nx}</b>Gerai belum lengkap</div></div>
+  <div class="homegrid">
+    <section class="card sec"><h3>${ic('users')}Gerai per kacab</h3><p class="sub">Persen = data yang sudah terisi. Klik kacab untuk lihat gerainya.</p>${ks.map(([k,rows])=>{const p=terisi(rows),m=rows.filter(g=>kosong(g).length).length;
+      return `<button class="rowb kc" type="button" data-fk="${esc(k)}" data-fd="${k?'':'kc'}"><span class="nmk">${esc(k)||'Kacab belum diisi'}<small>${rows.length} gerai</small></span><span class="meter"><i style="--w:${p}%"></i>${p}%</span><span class="r">${m?`<span class="warnb">${m} belum</span>`:'<span class="muted">Lengkap</span>'}</span></button>`}).join('')}</section>
+    <section class="card sec"><h3>${ic('file')}Data yang masih kosong</h3>${fs.length?`<p class="sub">Klik untuk lihat gerai yang perlu diisi.</p>${fs.map(([c,m])=>`<button class="rowb fl" type="button" data-fk="" data-fd="${c[0]}"><span class="nmk">${c[1]}</span><span class="r">${m} gerai</span></button>`).join('')}`:'<div class="muted">Semua data gerai sudah lengkap.</div>'}</section>
+  </div>`;
+}
+$('#home').addEventListener('click',e=>{
+  if(e.target.closest('[data-reload]')){failed=false;renderMeta();renderList();renderHome();loadLive();return}
+  const b=e.target.closest('[data-fd]');if(!b)return;
+  setFilter(b.dataset.fk,b.dataset.fd);
+  if(!mq.matches)setView('list');
+});
 
 /* ---------- detail ---------- */
 function copyText(t,btn){
-  const lab=btn.innerHTML;
-  const done=()=>{btn.innerHTML=ic('copy')+'Tersalin';setTimeout(()=>btn.innerHTML=lab,1400)};
+  if(btn.dataset.sibuk)return;
+  const lab=btn.innerHTML,kecil=btn.classList.contains('cpi');
+  const done=()=>{btn.dataset.sibuk=1;btn.classList.add('ok');btn.innerHTML=ic('check')+(kecil?'':'Tersalin');setTimeout(()=>{btn.innerHTML=lab;btn.classList.remove('ok');delete btn.dataset.sibuk},1400)};
   const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb();
 }
@@ -462,19 +744,41 @@ function summary(g){
     ...g.tm.map(t=>`- ${t[0]} (${t[1]}) ${fmtPhone(t[2])}`)].join('\n');
 }
 /* data sensitif: dikunci PIN di server */
-let pinMem=null,pinTimer=null,sensShown=null,sensHideTimer=null;
-function lockAll(){pinMem=null;sensShown=null;clearTimeout(pinTimer);clearTimeout(sensHideTimer);renderSens()}
+const GRUP=[
+  ['Dokumen',['CV','Bank statement','Legalitas']],
+  ['Listrik dan air',['Jenis KWH','ID PLN','ID PDAM','Nama ID PDAM']],
+  ['Internet',['ID Internet','Platform Internet','ID Internet Express','Provider Express','Keterangan Express']],
+  ['Rekening',['Rekening BSI']],
+  ['Akun online',['Username Qpon','Username ACI','PIN ACI']]
+];
+const SENS_DETIK=60;
+let sensEnd=0,sensTick=null;
+function mulaiHitung(){sensEnd=Date.now()+SENS_DETIK*1000;clearInterval(sensTick);sensTick=setInterval(hitung,250);hitung()}
+function hitung(){
+  const s=Math.ceil((sensEnd-Date.now())/1000);
+  if(!sensShown){clearInterval(sensTick);return}
+  if(s<=0){clearInterval(sensTick);sensShown=null;renderSens();return}
+  const el=$('#sisa');if(el){el.textContent=`Terkunci otomatis dalam ${s} detik`;el.classList.toggle('habis',s<=10)}
+}
+let pinMem=null,pinTimer=null,sensShown=null;
+function lockAll(){pinMem=null;sensShown=null;clearTimeout(pinTimer);clearInterval(sensTick);renderSens()}
 function renderSens(msg,bad){
   const box=$('#sensBox');if(!box)return;
   const g=idx[low(sel)];if(!g)return;
   if(!API_URL){box.innerHTML='<div class="muted">Aktif setelah aplikasi terhubung ke backend Apps Script.</div>';return}
   if(sensShown&&sensShown.k===g.k){
-    const rows=Object.entries(sensShown.data).filter(([,v])=>v);
-    box.innerHTML=(rows.length?`<div class="kv">${rows.map(([k,v])=>`<div>${esc(k)}</div><div><span class="val">${esc(v)}</span> <button class="btn sm" type="button" data-cp="${esc(v)}">${ic('copy')}Salin</button></div>`).join('')}</div>`:'<div class="muted">Tidak ada data sensitif tersimpan untuk gerai ini.</div>')+
-      `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn sm" type="button" id="lockBtn">${ic('lock')}Kunci lagi</button><span class="legend">Tersembunyi otomatis dalam 60 detik</span></div>`;
+    const d=sensShown.data,awal=[['Jenis KWH',g.kwh],['CV',g.cv],['Bank statement',g.bs],['Legalitas',g.lg]].filter(([k])=>!(k in d));
+    const wajib=['Jenis KWH','CV','Bank statement','Legalitas'];
+    const rows=[...awal,...Object.entries(d).filter(([k,v])=>v||wajib.includes(k))];
+    const baris=([k,v])=>`<div>${esc(k)}</div><div>${!ada(v)?NIHIL:isUrl(v)?`<a class="btn sm" href="${esc(v)}" target="_blank" rel="noopener">${ic('file')}Buka ${esc(k)}</a>`:`<span class="val">${esc(v)}</span>${cpi(v,k)}`}</div>`;
+    const kenal=GRUP.flatMap(x=>x[1]);
+    const grup=[...GRUP.map(([t,ks])=>[t,ks.map(k=>rows.find(x=>x[0]===k)).filter(Boolean)]),['Lainnya',rows.filter(x=>!kenal.includes(x[0]))]].filter(x=>x[1].length);
+    box.innerHTML=`<div class="sgrup">${grup.map(([t,rs])=>`<section><h4>${t}</h4><div class="kv">${rs.map(baris).join('')}</div></section>`).join('')}</div>
+      <div class="sbar"><button class="btn sm" type="button" id="lockBtn">${ic('lock')}Kunci lagi</button><button class="btn sm" type="button" id="extBtn">Perpanjang</button><span class="sisa" id="sisa"></span></div>`;
+    hitung();
     return;
   }
-  box.innerHTML=`<form id="pinForm" autocomplete="off"><input type="password" id="pinIn" inputmode="numeric" placeholder="Masukkan PIN" aria-label="PIN data sensitif" ${pinMem?'':'required'}><button class="btn pri" type="submit" id="pinGo">${ic('lock')}Tampilkan</button></form><div class="msg ${bad?'bad':'muted'}" id="pinMsg">${esc(msg||'ID PLN, ID PDAM, ID internet, rekening, username dan PIN akun online.')}</div>`;
+  box.innerHTML=`<form id="pinForm" autocomplete="off"><input type="password" id="pinIn" inputmode="numeric" placeholder="Masukkan PIN" aria-label="PIN data sensitif" ${pinMem?'':'required'}><button class="btn pri" type="submit" id="pinGo">${ic('lock')}Tampilkan</button></form><div class="msg ${bad?'bad':'muted'}" id="pinMsg">${esc(msg||'Jenis KWH, CV, bank statement, legalitas, ID PLN, ID PDAM, ID internet, rekening, username dan PIN akun online.')}</div>`;
 }
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='pinForm')return;
@@ -487,28 +791,30 @@ document.addEventListener('submit',async e=>{
     if(j.need_code){setData([]);showGate('Sesi berakhir. Masukkan kode akses lagi.',true);return}
     if(!j.ok){pinMem=null;renderSens(j.error||'Gagal',true);return}
     pinMem=pin;clearTimeout(pinTimer);pinTimer=setTimeout(()=>{pinMem=null},300000);
-    sensShown={k:g.k,data:j.data||{}};clearTimeout(sensHideTimer);sensHideTimer=setTimeout(()=>{sensShown=null;renderSens()},60000);
-    renderSens();
+    sensShown={k:g.k,data:j.data||{}};
+    mulaiHitung();renderSens();
   }catch(err){renderSens('Tidak bisa menghubungi server. Coba lagi.',true)}
 });
 document.addEventListener('click',e=>{
   const cp=e.target.closest('[data-cp]');if(cp){copyText(cp.dataset.cp,cp);return}
   if(e.target.closest('#lockBtn'))lockAll();
+  if(e.target.closest('#extBtn')&&sensShown)mulaiHitung();
 });
 
 const PF={gf:['GoFood','#e4002b'],gr:['GrabFood','#00a651'],sf:['ShopeeFood','#ee4d2d'],tt:['TikTok Go','#00c2c7']};
-function platform(key,v){
-  const [t,col]=PF[key],[nm,id,url]=v;
-  return `<div class="pf"><header><i style="background:${col}"></i>${t}</header><div class="nm">${esc(nm)||'<span class="muted">Nama belum diisi</span>'}</div><div class="id">${esc(id)||'-'}</div>${isUrl(url)?`<a class="btn sm" style="justify-self:start" href="${esc(url)}" target="_blank" rel="noopener">${ic('ext')}Buka ${t}</a>`:'<span class="legend">Belum ada link di sheet</span>'}</div>`;
+function platRows(o){
+  const semua=[...['gf','gr','sf','tt'].map(k=>[...PF[k],...(o[k]||['','',''])]),['Qpon','#7c3aed',o.qp,'',o.ql],['ACI','#6b7280',o.aci,'',o.al]];
+  const isi=semua.filter(([,,nm,id,url])=>ada(nm)||ada(id)||isUrl(url)),nihil=semua.filter(x=>!isi.includes(x));
+  return (isi.length?`<div class="olist">${isi.map(([t,col,nm,id,url])=>`<div class="orow"><div class="pn"><i style="background:${col}"></i>${t}</div><div class="ob"><div class="nm">${ada(nm)?esc(nm):NIHIL}</div>${ada(id)?`<div class="id">${esc(id)}${cpi(id,'ID '+t)}</div>`:''}</div><div class="oa">${isUrl(url)?`<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Buka ${t}">${ic('ext')}<span>Buka<span class="pnm"> ${t}</span></span></a>`:'<span class="legend">Link belum diisi</span>'}</div></div>`).join('')}</div>`:'')+
+    (nihil.length?`<div class="onone">Belum diisi: ${nihil.map(x=>x[0]).join(', ')}</div>`:'');
 }
-function qponCard(o){
-  return `<div class="pf"><header><i style="background:#7c3aed"></i>Qpon</header><div class="nm">${esc(o.qp)||'<span class="muted">Nama belum diisi</span>'}</div>${isUrl(o.ql)?`<a class="btn sm" style="justify-self:start" href="${esc(o.ql)}" target="_blank" rel="noopener">${ic('ext')}Buka Qpon</a>`:'<span class="legend">Belum ada link di sheet</span>'}</div>`;
-}
-function aciCard(o){return `<div class="pf"><header><i style="background:#6b7280"></i>ACI</header><div class="nm">${esc(o.aci)||'<span class="muted">Nama belum diisi</span>'}</div>${isUrl(o.al)?`<a class="btn sm" style="justify-self:start" href="${esc(o.al)}" target="_blank" rel="noopener">${ic('ext')}Buka ACI</a>`:'<span class="legend">Belum ada link di sheet</span>'}</div>`}
-function doc(label,url){return isUrl(url)?`<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">${ic('file')}${label}</a>`:`<span class="chip off">${label} belum ada</span>`}
+
 function renderDetail(){
   const el=$('#detail');
   const g=idx[low(sel)];
+  /* PIN yang sedang diketik tidak hilang kalau data gerai ini berubah */
+  const pinEl=$('#pinIn'),pinKeep=g&&pinEl&&el.dataset.k===g.k?{v:pinEl.value,f:document.activeElement===pinEl}:null;
+  detailSig=g?JSON.stringify(g):'';el.dataset.k=g?g.k:'';renderPos();
   if(!g){
     const bn=`<img class="wbanner" src="${BANNER}" alt="Hisana Fried Chicken" width="1000" height="250">`;
     el.innerHTML=`<div class="card welcome">${bn}${GERAI.length?`<div class="empty"><h3>Pilih gerai</h3>Pilih gerai dari daftar untuk melihat alamat, kontak, tim, dan akun online food.<div style="margin-top:14px" class="navonly"><button class="btn pri" type="button" data-goto="list">${ic('list')}Buka daftar gerai</button></div></div>`:''}</div>`;
@@ -517,30 +823,29 @@ function renderDetail(){
   sensShown=sensShown&&sensShown.k===g.k?sensShown:null;
   const [la,lo]=g.ll||[];
   const dir=g.ll?`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`:'';
-  let h=`<div class="card hero"><div class="av" aria-hidden="true">${esc(initials(g.n))}</div>
+  let h=`<div class="card hero">
     <div class="hero-main"><h2>${esc(g.n)}</h2><div class="chips"><span class="code">${esc(g.k)}</span>${g.id?`<span class="code">ID ${esc(g.id)}</span>`:''}<span class="chip">${ic('user')}${esc(g.kc)||'Kacab belum diisi'}</span></div></div>
-    <div class="acts">${dir?`<a class="btn pri" href="${dir}" target="_blank" rel="noopener">${ic('nav')}Rute</a>`:''}${g.hp?`<a class="btn" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">${ic('phone')}WhatsApp</a>`:''}<button class="btn" type="button" id="cpBtn">${ic('copy')}Salin ringkasan</button></div></div>
+    <div class="acts">${dir?`<a class="btn pri" href="${dir}" target="_blank" rel="noopener">${ic('nav')}Rute</a>`:''}${g.hp?`<a class="btn" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">${ic('phone')}WhatsApp</a>`:''}<button class="btn" type="button" id="cpBtn">${ic('copy')}Salin ringkasan</button></div>${kosong(g).length?`<div class="miss"><b>${kosong(g).length} data belum diisi:</b> ${esc(kosong(g).map(c=>c[1]).join(', '))}</div>`:''}</div>
   <div class="cards">
-   <section class="card sec"><h3>${ic('pin')}Lokasi</h3><div class="kv">
-      <div>Alamat</div><div>${esc(g.al)||'-'}</div>
-      <div>Koordinat</div><div>${g.ll?`<a class="num" href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">${la.toFixed(6)}, ${lo.toFixed(6)}</a>`:'<span class="muted">Belum diisi</span>'}</div></div>
-      ${g.ll?`<iframe class="gm" title="Google Maps ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${la},${lo}&z=17&output=embed"></iframe>`:''}</section>
-   <section class="card sec"><h3>${ic('phone')}Kontak dan dokumen</h3><div class="kv">
-      <div>HP gerai</div><div>${wa(g.hp)}${g.hp&&g.pv?` · ${esc(g.pv)}`:''}</div>
-      <div>Kacab</div><div>${esc(g.kc)||'-'}${g.kp?` · ${wa(g.kp)}`:''}</div>
-      <div>Email</div><div>${esc(g.em)||'<span class="muted">-</span>'}</div>
-      <div>Jenis KWH</div><div>${esc(g.kwh)||'-'}</div>
-      <div>CV</div><div>${esc(g.cv)||'-'}</div></div>
-      <div class="docs">${doc('Bank statement',g.bs)}${doc('Legalitas',g.lg)}${doc('GMB',g.gmb)}</div></section>
-   <section class="card sec span"><h3>${ic('users')}Tim gerai (${g.tm.length})</h3>`;
-  h+=g.tm.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th></tr></thead><tbody>${g.tm.map(t=>`<tr><td>${esc(t[0])}</td><td><span class="role${/Kepala/i.test(t[1])?' ka':''}">${esc(t[1])}</span></td><td class="n">${wa(t[2])}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Belum ada data tim di sheet.</div>';
-  h+=`</section><section class="card sec span"><h3>${ic('bag')}Online food</h3>`;
-  if(g.on){const o=g.on;h+=`<div class="plat">${platform('gf',o.gf)}${platform('gr',o.gr)}${platform('sf',o.sf)}${platform('tt',o.tt||['','',''])}${qponCard(o)}${aciCard(o)}</div>`}
-  else h+='<div class="muted">Belum ada data online di sheet.</div>';
-  h+=`</section><section class="card sec span"><h3>${ic('lock')}Data sensitif</h3><div class="sens" id="sensBox"></div></section></div>`;
+   <section class="card sec" id="s-lok"><h3>${ic('pin')}Lokasi</h3><div class="kv">
+      <div>Alamat</div><div>${ada(g.al)?esc(g.al)+cpi(g.al,'alamat'):NIHIL}</div>
+      <div>Koordinat</div><div>${g.ll?`<a class="num" href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">${la.toFixed(6)}, ${lo.toFixed(6)}</a>${cpi(la+', '+lo,'koordinat')}`:NIHIL}</div></div>
+      ${g.ll?`<iframe class="gm" title="Google Maps ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${la},${lo}&z=17&output=embed"></iframe>`:''}
+      <div class="docs">${isUrl(g.gmb)?`<a class="btn sm" href="${esc(g.gmb)}" target="_blank" rel="noopener">${ic('store')}Buka GMB</a>`:'<span class="muted">GMB belum diisi</span>'}</div></section>
+   <div class="col"><section class="card sec" id="s-kon"><h3>${ic('phone')}Kontak</h3><div class="kv">
+      <div>HP gerai</div><div>${wa(g.hp,'HP gerai')}${g.hp&&g.pv?` <span class="muted" style="white-space:nowrap">${esc(g.pv)}</span>`:''}</div>
+      <div>Kacab</div><div>${esc(g.kc)||NIHIL}${g.kp?`<br>${wa(g.kp,'HP kacab')}`:''}</div>
+      <div>Email</div><div>${ada(g.em)?`<a ${mail(g.em)} title="Kirim email">${esc(g.em)}</a>${cpi(g.em,'email')}`:NIHIL}</div></div></section>
+   <section class="card sec" id="s-tim"><h3>${ic('users')}Tim gerai (${g.tm.length})</h3>`;
+  h+=g.tm.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th></tr></thead><tbody>${g.tm.map(t=>`<tr><td>${esc(t[0])}</td><td><span class="role${/Kepala/i.test(t[1])?' ka':''}">${esc(t[1])}</span></td><td class="n" style="white-space:nowrap">${wa(t[2],'HP '+t[0])}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Belum diisi</div>';
+  h+=`</section></div><section class="card sec span" id="s-onl"><h3>${ic('bag')}Online food</h3>`;
+  if(g.on)h+=platRows(g.on);
+  else h+='<div class="muted">Belum diisi</div>';
+  h+=`</section><section class="card sec span" id="s-sen"><h3>${ic('lock')}Data sensitif</h3><div class="sens" id="sensBox"></div></section></div>`;
   el.innerHTML=h;
   $('#cpBtn').onclick=e=>copyText(summary(g),e.currentTarget);
   renderSens();
+  if(pinKeep&&$('#pinIn')){$('#pinIn').value=pinKeep.v;if(pinKeep.f)$('#pinIn').focus({preventScroll:true})}
 }
 
 /* ---------- pencarian alamat dan gerai terdekat ---------- */
@@ -550,6 +855,21 @@ const kmBetween=(a,b)=>{
   const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;
   return 2*R*Math.asin(Math.sqrt(h));
 };
+/* warna tetap per kacab (urut nama), tidak berubah saat disaring */
+const PALET=['#1f77b4','#e67e00','#2a9d4a','#8e44ad','#d6277f','#00a3a3','#8c564b','#d9b300','#3b3fb6','#7a8b00','#e8543f','#5b6b7d'];
+let WARNA={};
+const warna=g=>WARNA[g.kc]||'#9aa3af';
+function ikonGabung(c){
+  const n={},ms=c.getAllChildMarkers();ms.forEach(m=>{const w=m.options.fillColor;n[w]=(n[w]||0)+1});
+  let a=0;const seg=Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([w,j])=>{const b=a;a+=j/ms.length*360;return `${w} ${b}deg ${a}deg`});
+  const d=ms.length<10?36:ms.length<50?42:50;
+  return L.divIcon({html:`<div class="clus" style="width:${d}px;height:${d}px;background:conic-gradient(${seg.join(',')})"><span>${ms.length}</span></div>`,className:'',iconSize:[d,d]});
+}
+function renderLegenda(){
+  const kc=$('#fKacab').value,n={};GERAI.forEach(g=>{if(g.ll)n[g.kc]=(n[g.kc]||0)+1});
+  $('#mapLeg').innerHTML=Object.keys(WARNA).map(k=>`<button type="button" data-lk="${esc(k)}" aria-pressed="${k===kc}"><i style="background:${WARNA[k]}"></i>${esc(k)} <span class="muted num">${n[k]||0}</span></button>`).join('');
+}
+$('#mapLeg').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b)return;const k=b.dataset.lk;$('#fKacab').value=$('#fKacab').value===k?'':k;onFilter();const n=[...document.querySelectorAll('#mapLeg button')].find(x=>x.dataset.lk===k);if(n)n.focus()});
 const fmtKm=d=>d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km';
 function nearest(n){
   if(!geoOrigin)return[];
@@ -645,7 +965,7 @@ async function drawGoogle(fit){
   if(gOrigin){gOrigin.map=null;gOrigin=null}
   rows.forEach(g=>{
     const on=g.k===sel,pos={lat:g.ll[0],lng:g.ll[1]};
-    const pin=new PinElement({background:on?'#111111':'#c8102e',borderColor:'#ffffff',glyphColor:'#ffffff',scale:on?1.3:1});
+    const pin=new PinElement({background:warna(g),borderColor:on?'#111111':'#ffffff',glyphColor:'#ffffff',scale:on?1.3:1});
     const m=new AdvancedMarkerElement({map:gmap,position:pos,title:g.n+' ('+g.k+')',content:pin.element,zIndex:on?999:1});
     m.addListener('click',()=>showG(g,m));
     gMarkers.push(m);gByK[g.k]=m;
@@ -668,7 +988,7 @@ function drawLeaflet(fit){
     const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
     esri.addTo(map);
     L.control.layers({'Peta (Esri)':esri,'Satelit':sat}).addTo(map);L.control.scale({imperial:false}).addTo(map);
-    layer=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:16,showCoverageOnHover:false,spiderfyOnMaxZoom:true}).addTo(map);
+    layer=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:16,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:ikonGabung}).addTo(map);
   }
   setTimeout(()=>map.invalidateSize(),50);
   layer.clearLayers();markers={};
@@ -676,7 +996,7 @@ function drawLeaflet(fit){
   const rows=filtered().filter(g=>g.ll);
   rows.forEach(g=>{
     const on=g.k===sel;
-    const m=L.circleMarker(g.ll,{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#111':'#c8102e',fillOpacity:.9}).addTo(layer);
+    const m=L.circleMarker(g.ll,{radius:on?11:7,color:on?'#111827':'#fff',weight:on?4:2,fillColor:warna(g),fillOpacity:1}).addTo(layer);
     m.bindPopup(popupHtml(g),{maxWidth:280});markers[g.k]=m;
   });
   if(geoOrigin){
@@ -688,6 +1008,7 @@ function drawLeaflet(fit){
   if(fit&&pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:16});
 }
 async function drawMap(fit){
+  renderLegenda();
   const want=GMAPS_KEY&&!gFailed?'google':'leaflet';
   if(mapKind&&mapKind!==want){resetMapEl()}
   mapKind=want;
@@ -714,15 +1035,16 @@ document.addEventListener('click',e=>{
 /* ---------- navigasi ---------- */
 const mq=matchMedia('(min-width:900px)');
 function setView(v){
-  if(mq.matches&&v==='list')v='detail';
-  view=v;$('#app').dataset.view=v;
-  $('#detail').hidden=v==='map';$('#mapView').hidden=v!=='map';
-  $('#tabDetail').setAttribute('aria-pressed',v!=='map');$('#tabMap').setAttribute('aria-pressed',v==='map');
-  [['list','#navList'],['detail','#navDetail'],['map','#navMap']].forEach(([k,s])=>{const b=$(s);if(k===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(mq.matches&&v==='list')v=sel?'detail':'home';
+  view=v;$('#app').dataset.view=v;renderPos();
+  $('#home').hidden=v!=='home';$('#detail').hidden=v!=='detail';$('#mapView').hidden=v!=='map';
+  $('#tabHome').setAttribute('aria-pressed',v==='home');$('#tabDetail').setAttribute('aria-pressed',v==='detail');$('#tabMap').setAttribute('aria-pressed',v==='map');
+  [['home','#navHome'],['list','#navList'],['detail','#navDetail'],['map','#navMap']].forEach(([k,s])=>{const b=$(s);if(k===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='map'){renderNear();drawMap(true).then(focusSel)}
   scrollTo(0,0);
 }
 mq.addEventListener('change',()=>setView(view));
+$('#tabHome').onclick=$('#navHome').onclick=()=>setView('home');
 $('#tabDetail').onclick=()=>setView('detail');
 $('#tabMap').onclick=()=>setView('map');
 $('#navList').onclick=()=>setView('list');
@@ -730,10 +1052,10 @@ $('#navDetail').onclick=()=>setView('detail');
 $('#navMap').onclick=()=>setView('map');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)setView(b.dataset.goto)});
 function pick(k,fromMap){
-  const g=idx[low(k)];sel=g?g.k:null;
+  const g=idx[low(k)];sel=g?g.k:null;jKunci=false;
   try{if(sel)history.replaceState(null,'','#'+sel.toLowerCase())}catch(e){}
   renderList();renderDetail();
-  if(view==='list'||fromMap)setView('detail');
+  if(view==='list'||view==='home'||fromMap)setView('detail');
   else if(view==='map')drawMap(false).then(focusSel);
 }
 addEventListener('hashchange',()=>{const g=idx[location.hash.slice(1)];if(g&&g.k!==sel)pick(g.k)});
@@ -756,7 +1078,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   setData(SNAPSHOT);
   const g=idx[location.hash.slice(1)];
   if(g){sel=g.k;renderList();renderDetail()}
-  setView(mq.matches||g?'detail':'list');
+  setView(g||(mq.matches&&hashPending)?'detail':mq.matches?'home':'list');
   loadLive();
 })();
 </script>
