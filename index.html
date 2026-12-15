@@ -49,7 +49,7 @@ body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--f-body);-webkit-t
 svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .num,.code,td.n{font-variant-numeric:tabular-nums}
 :is(input,select,button,a,.item,.near,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.item:focus-visible,.rowb:focus-visible{outline-offset:-2px}
+.item:focus-visible{outline-offset:-2px}
 
 /* app bar */
 .bar{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--bar-ink);
@@ -155,38 +155,23 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
 .orow .pn i{width:10px;height:10px;border-radius:50%;flex:none}
 .orow .nm{overflow-wrap:anywhere}
 .orow .id{font-family:var(--f-mono);font-size:12px;color:var(--mute);overflow-wrap:anywhere}
-.onone{color:var(--mute);font-size:13px;padding-top:10px}
-.olist+.onone{border-top:1px solid var(--line);margin-top:10px}
 
-/* kelengkapan data */
+/* filter */
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .filters select{text-overflow:ellipsis}
 .linkbtn{font:inherit;font-weight:600;border:0;background:none;color:var(--accent);padding:4px 0 4px 8px;cursor:pointer}
-.warnb{display:inline-block;background:var(--warn-soft);color:var(--warn);font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap;flex:none}
 .item .t{flex:1}
-.miss{flex:1 1 100%;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px}
 
 /* ringkasan */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tile{padding:14px 16px;color:var(--mute);font-size:12.5px}
 .tile b{display:block;color:var(--ink);font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.homegrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
-.sec .sub{margin:-6px 0 8px;color:var(--mute);font-size:12.5px}
-.rowb{font:inherit;color:inherit;text-align:left;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 6px;min-height:44px;display:grid;gap:12px;align-items:center;cursor:pointer}
-.rowb:last-child{border-bottom:0}
-.rowb:hover{background:var(--surface2)}
-.rowb.kc{grid-template-columns:minmax(0,1fr) 112px 86px}
-.rowb.fl{grid-template-columns:minmax(0,1fr) auto}
-.rowb .nmk{min-width:0;font-weight:600;overflow-wrap:anywhere}
-.rowb .nmk small{display:block;font-weight:400;color:var(--mute);font-size:12px}
-.rowb .r{text-align:right;font-variant-numeric:tabular-nums}
-.meter{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:12.5px}
-.meter i{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden;display:block}
-.meter i::before{content:"";display:block;height:100%;width:var(--w);background:var(--ok);border-radius:99px}
-@media(max-width:1100px){.homegrid{grid-template-columns:minmax(0,1fr)}}
+.perkc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 28px}
+.perkc div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.perkc span{min-width:0;overflow-wrap:anywhere}
+.perkc b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:620px){
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .rowb.kc{grid-template-columns:minmax(0,1fr) 92px 78px;gap:10px}
+  .tiles{gap:10px}
   .orow{grid-template-columns:minmax(0,1fr) auto;gap:1px 12px}
   .orow .ob{grid-column:1;grid-row:2}
   .orow .oa{grid-column:2;grid-row:1/3}
@@ -213,14 +198,11 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
 .step .btn{width:36px;padding:0;justify-content:center}
 #detail .sec{scroll-margin-top:calc(var(--barh,55px) + var(--topn,52px) + 28px)}
 
-/* peta: satu warna per kacab; lingkaran angka menunjukkan porsi tiap kacab */
-.clus{border-radius:50%;display:grid;place-items:center;box-shadow:0 1px 5px rgba(17,24,39,.35)}
-.clus span{width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;background:#fff;color:#111827;display:grid;place-items:center;font:700 12px/1 var(--f-body)}
-.mapleg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.mapleg button{font:inherit;font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);cursor:pointer}
-.mapleg button:hover{border-color:var(--accent)}
-.mapleg button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
-.mapleg i{width:11px;height:11px;border-radius:50%;flex:none}
+/* angka gabungan di peta: merah Hisana, makin gelap makin banyak */
+.marker-cluster{background:rgba(200,16,46,.22)}
+.marker-cluster div{background:#c8102e;color:#fff;font:700 12px/30px var(--f-body)}
+.marker-cluster-medium div{background:#a00d25}
+.marker-cluster-large div{background:#74091b}
 
 /* data sensitif per kelompok */
 .sgrup{columns:2;column-gap:32px}
@@ -230,7 +212,6 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
 .sbar .sisa{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
 .sbar .sisa.habis{color:var(--bad);font-weight:700}
 @media(max-width:700px){.sgrup{columns:1}}
-.stat .urut{width:auto;flex:0 1 136px;min-width:0;height:30px;padding:0 6px;font-size:12px;border-radius:9px;text-overflow:ellipsis;margin-left:auto}
 
 /* peta */
 .maphead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px 0}
@@ -294,8 +275,6 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
   .topnav{display:none;top:calc(var(--barh,55px) + 8px)}
   .app[data-view=detail] .topnav.ada{display:flex}
   .dnav{flex-basis:100%}
-  .stat .urut{height:44px;font-size:16px}
-  .mapleg button{min-height:44px}
   .cpi{width:44px;height:44px;margin:-12px 0}
   .jump button{height:44px}.step .btn{width:44px}
   td a.num{display:inline-block;padding:8px 0}
@@ -367,8 +346,8 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
     <aside class="card side">
       <div class="side-head">
         <div class="field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Cari gerai, kru, no. HP, alamat" aria-label="Cari gerai" autocomplete="off"></div>
-        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fData" aria-label="Filter kelengkapan data"></select></div>
-        <div class="stat"><span><span id="count"></span><button class="linkbtn" id="fClear" type="button" aria-label="Hapus filter" title="Hapus filter" hidden>Hapus</button></span><select class="urut" id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option><option value="x">Urut: paling kosong</option></select><button class="btn sm" id="xlsBtn" type="button" title="Unduh daftar yang sedang tampil ke Excel" hidden>Excel</button></div>
+        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option></select></div>
+        <div class="stat"><span><span id="count"></span><button class="linkbtn" id="fClear" type="button" aria-label="Hapus filter" title="Hapus filter" hidden>Hapus filter</button></span><button class="btn sm" id="xlsBtn" type="button" title="Unduh daftar yang sedang tampil ke Excel" hidden><svg class="i"><use href="#i-down"/></svg>Excel</button></div>
       </div>
       <div id="list" role="listbox" aria-label="Daftar gerai"></div>
     </aside>
@@ -399,7 +378,6 @@ iframe.gm{width:100%;height:230px;border:1px solid var(--line);border-radius:11p
           <div class="neartop" id="nearTop"></div>
           <div class="nearlist" id="nearList"></div>
           <div id="map" role="application" aria-label="Peta sebaran gerai"></div>
-          <div class="mapleg" id="mapLeg" role="group" aria-label="Warna per kacab, klik untuk menyaring"></div>
           <p class="legend" style="margin:10px 0 0">Cari alamat untuk lihat 5 gerai terdekat. Klik titik untuk info gerai, klik angka untuk memperbesar.</p>
         </div>
       </section>
@@ -451,7 +429,7 @@ const low=s=>String(s||'').toLowerCase();
 const isUrl=v=>/^https?:\/\//i.test(v||'');
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 const fmtPhone=p=>p?'0'+p.slice(2):'';
-const NIHIL='<span class="muted">Belum diisi</span>';
+const NIHIL='<span class="muted">-</span>';
 const cpi=(v,apa)=>`<button class="cpi" type="button" data-cp="${esc(v)}" aria-label="Salin ${esc(apa)}" title="Salin ${esc(apa)}">${ic('copy')}</button>`;
 const wa=(p,apa)=>p?`<a href="https://wa.me/${esc(p)}" target="_blank" rel="noopener" class="num">${esc(fmtPhone(p))}</a>${cpi(fmtPhone(p),apa||'nomor')}`:NIHIL;
 /* HP: buka aplikasi email. Komputer: langsung ke tulis email di Gmail. */
@@ -474,29 +452,7 @@ let gateOn=false,hashPending=!!location.hash.slice(1);
   };
 })();
 
-/* ---------- kelengkapan data ----------
-   Daftar data yang wajib terisi. Hapus atau tambah baris di sini untuk mengubah aturan "belum lengkap".
-   TikTok Go, Qpon, dan ACI sengaja tidak dihitung. */
 const ada=v=>!/^[-\s]*$/.test(String(v==null?'':v));
-const CEK=[
-  ['al','Alamat',g=>ada(g.al)],
-  ['ll','Koordinat',g=>!!g.ll],
-  ['kc','Kacab',g=>ada(g.kc)],
-  ['hp','HP gerai',g=>ada(g.hp)],
-  ['em','Email',g=>ada(g.em)],
-  ['kwh','Jenis KWH',g=>g.ds?!!g.ds.kwh:ada(g.kwh)],
-  ['cv','CV',g=>g.ds?!!g.ds.cv:ada(g.cv)],
-  ['bs','Bank statement',g=>g.ds?!!g.ds.bs:isUrl(g.bs)],
-  ['lg','Legalitas',g=>g.ds?!!g.ds.lg:isUrl(g.lg)],
-  ['gmb','GMB',g=>isUrl(g.gmb)],
-  ['tm','Tim gerai',g=>!!(g.tm&&g.tm.length)],
-  ['gf','Link GoFood',g=>!!(g.on&&g.on.gf&&isUrl(g.on.gf[2]))],
-  ['gr','Link GrabFood',g=>!!(g.on&&g.on.gr&&isUrl(g.on.gr[2]))],
-  ['sf','Link ShopeeFood',g=>!!(g.on&&g.on.sf&&isUrl(g.on.sf[2]))]
-];
-let KOSONG={};                     /* kode gerai -> daftar baris CEK yang masih kosong */
-const kosong=g=>KOSONG[g.k]||[];
-const terisi=rows=>rows.length?Math.floor(100*(1-rows.reduce((a,g)=>a+kosong(g).length,0)/(rows.length*CEK.length))):0;
 
 /* ---------- data ---------- */
 let dataSig='',detailSig='';
@@ -505,15 +461,11 @@ function setData(arr){
   const sig=JSON.stringify(arr);
   if(arr.length&&sig===dataSig){renderMeta();return}
   dataSig=sig;
-  GERAI=arr;idx={};KOSONG={};GERAI.forEach(g=>{idx[low(g.k)]=g;KOSONG[g.k]=CEK.filter(c=>!c[2](g))});
+  GERAI=arr;idx={};GERAI.forEach(g=>{idx[low(g.k)]=g});
   const kacabs=[...new Set(GERAI.map(g=>g.kc).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-  WARNA={};kacabs.forEach((k,i)=>{WARNA[k]=PALET[i]||`hsl(${Math.round(i*137.5)%360} 60% 42%)`});
   const cur=$('#fKacab').value;
   $('#fKacab').innerHTML=`<option value="">Semua kacab (${kacabs.length})</option>`+kacabs.map(k=>`<option value="${esc(k)}">${esc(k)} (${GERAI.filter(g=>g.kc===k).length})</option>`).join('');
   if(kacabs.includes(cur))$('#fKacab').value=cur;
-  const curD=$('#fData').value,nx=GERAI.filter(g=>kosong(g).length).length;
-  $('#fData').innerHTML=`<option value="">Semua data</option><option value="x">Belum lengkap (${nx})</option><option value="ok">Sudah lengkap (${GERAI.length-nx})</option><optgroup label="Yang kosong">`+CEK.map(c=>[c,GERAI.filter(g=>kosong(g).includes(c)).length]).filter(x=>x[1]||x[0][0]===curD).map(([c,n])=>`<option value="${c[0]}">${c[1]} (${n})</option>`).join('')+'</optgroup>';
-  $('#fData').value=curD;
   if(sel&&!idx[low(sel)])sel=null;
   if(!sel&&hashPending){const hg=idx[location.hash.slice(1).toLowerCase()];if(hg){sel=hg.k;hashPending=false;if(view!=='map')setView('detail')}}
   renderMeta();renderList();renderHome();
@@ -596,20 +548,20 @@ function kunci(){
 }
 const alasan=(g,q)=>!q||dasar(g).includes(q)?'':(lain(g).find(x=>low(x[1]).includes(q))||[''])[0];
 function filtered(){
-  const q=kunci(),kc=$('#fKacab').value,d=$('#fData').value;
+  const q=kunci(),kc=$('#fKacab').value;
   const u=$('#fUrut').value,cmp=(a,b)=>String(a||'').localeCompare(String(b||''),'id',{numeric:true});
-  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!d||(d==='x'?kosong(g).length>0:d==='ok'?!kosong(g).length:kosong(g).some(c=>c[0]===d)))&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
-  return u==='n'?f.sort((a,b)=>cmp(a.n,b.n)):u==='k'?f.sort((a,b)=>cmp(a.k,b.k)):u==='x'?f.sort((a,b)=>kosong(b).length-kosong(a).length||cmp(a.n,b.n)):f;
+  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
+  return u==='n'?f.sort((a,b)=>cmp(a.n,b.n)):u==='k'?f.sort((a,b)=>cmp(a.k,b.k)):f;
 }
 function renderList(){
   const rows=filtered();
   const q=kunci();
   $('#count').innerHTML=GERAI.length?(rows.length===GERAI.length?`<b>${rows.length}</b> gerai`:`<b>${rows.length}</b>/${GERAI.length} gerai`):'';
   $('#xlsBtn').hidden=!rows.length;
-  $('#fClear').hidden=!($('#q').value||$('#fKacab').value||$('#fData').value);
+  $('#fClear').hidden=!($('#q').value||$('#fKacab').value);
   let h;
   if(!GERAI.length)h=API_URL?(gateOn?'<div class="empty">Masukkan kode akses untuk melihat data.</div>':failed?'<div class="empty"><h3>Data gagal dimuat</h3>Cek koneksi, lalu tekan tombol muat ulang di atas.</div>':'<div class="empty">Memuat data dari Google Sheet...</div>'):'<div class="empty"><h3>Belum terhubung</h3>Isi <span class="code">API_URL</span> di file ini dengan alamat Web App Apps Script.</div>';
-  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)||'Kacab belum diisi'}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div>${kosong(g).length?`<span class="warnb" title="Belum diisi: ${esc(kosong(g).map(c=>c[1]).join(', '))}">${kosong(g).length} kosong</span>`:''}</div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
+  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div></div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
   $('#list').innerHTML=h;
   renderPos();
 }
@@ -658,12 +610,10 @@ $('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.t
 function onFilter(){renderList();if(view==='map'){renderNear();drawMap(true)}}
 $('#q').addEventListener('input',onFilter);
 $('#fKacab').addEventListener('change',onFilter);
-$('#fData').addEventListener('change',onFilter);
 try{$('#fUrut').value=localStorage.getItem('hsr-urut')||''}catch(e){}
 if($('#fUrut').selectedIndex<0)$('#fUrut').value='';
 $('#fUrut').addEventListener('change',()=>{try{localStorage.setItem('hsr-urut',$('#fUrut').value)}catch(e){}renderList();$('#list').scrollTop=0});
-function setFilter(kc,d){$('#q').value='';$('#fKacab').value=kc;$('#fData').value=d;onFilter();$('#list').scrollTop=0}
-$('#fClear').onclick=()=>setFilter('','');
+$('#fClear').onclick=()=>{$('#q').value='';$('#fKacab').value='';onFilter();$('#list').scrollTop=0};
 
 /* ---------- unduh Excel (.xlsx) dari daftar yang sedang tampil ---------- */
 function buatXlsx(baris,lebar){
@@ -694,9 +644,9 @@ $('#xlsBtn').onclick=()=>{
   const rows=filtered();if(!rows.length)return;
   const l=(g,k)=>g.on&&g.on[k]&&isUrl(g.on[k][2])?g.on[k][2]:'';
   /* data sensitif (KWH, CV, bank statement, legalitas, PIN, dll.) sengaja tidak ikut */
-  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood','Jumlah kosong','Data belum diisi'],
-    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf'),kosong(g).length,kosong(g).map(c=>c[1]).join(', ')])];
-  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28,14,46]));
+  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood'],
+    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf')])];
+  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28]));
   a.href=u;a.download=`Data_Gerai_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}_${rows.length}_gerai.xlsx`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
 };
@@ -708,26 +658,17 @@ function renderHome(){
     el.innerHTML=`<div class="card welcome"><img class="wbanner" src="${BANNER}" alt="Hisana Fried Chicken" width="1000" height="250">${gateOn?'':failed?'<div class="empty"><h3>Data gagal dimuat</h3>Cek koneksi internet, lalu coba lagi.<div style="margin-top:14px"><button class="btn pri" type="button" data-reload>'+ic('refresh')+'Muat ulang</button></div></div>':'<div class="empty">Memuat data...</div>'}</div>`;
     return;
   }
-  const n=GERAI.length,nx=GERAI.filter(g=>kosong(g).length).length;
+  const n=GERAI.length;
   const per={};GERAI.forEach(g=>(per[g.kc||'']=per[g.kc||'']||[]).push(g));
   const ks=Object.entries(per).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
-  const fs=CEK.map(c=>[c,GERAI.filter(g=>kosong(g).includes(c)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   el.innerHTML=`<div class="tiles">
     <div class="card tile"><b>${n}</b>Total gerai</div>
     <div class="card tile"><b>${ks.filter(k=>k[0]).length}</b>Kacab</div>
-    <div class="card tile"><b>${n-nx}</b>Gerai sudah lengkap</div>
-    <div class="card tile"><b>${nx}</b>Gerai belum lengkap</div></div>
-  <div class="homegrid">
-    <section class="card sec"><h3>${ic('users')}Gerai per kacab</h3><p class="sub">Persen = data yang sudah terisi. Klik kacab untuk lihat gerainya.</p>${ks.map(([k,rows])=>{const p=terisi(rows),m=rows.filter(g=>kosong(g).length).length;
-      return `<button class="rowb kc" type="button" data-fk="${esc(k)}" data-fd="${k?'':'kc'}"><span class="nmk">${esc(k)||'Kacab belum diisi'}<small>${rows.length} gerai</small></span><span class="meter"><i style="--w:${p}%"></i>${p}%</span><span class="r">${m?`<span class="warnb">${m} belum</span>`:'<span class="muted">Lengkap</span>'}</span></button>`}).join('')}</section>
-    <section class="card sec"><h3>${ic('file')}Data yang masih kosong</h3>${fs.length?`<p class="sub">Klik untuk lihat gerai yang perlu diisi.</p>${fs.map(([c,m])=>`<button class="rowb fl" type="button" data-fk="" data-fd="${c[0]}"><span class="nmk">${c[1]}</span><span class="r">${m} gerai</span></button>`).join('')}`:'<div class="muted">Semua data gerai sudah lengkap.</div>'}</section>
-  </div>`;
+  </div>
+  <section class="card sec"><h3>${ic('users')}Gerai per kacab</h3><div class="perkc">${ks.map(([k,rows])=>`<div><span>${esc(k)||'Tanpa kacab'}</span><b>${rows.length} gerai</b></div>`).join('')}</div></section>`;
 }
 $('#home').addEventListener('click',e=>{
-  if(e.target.closest('[data-reload]')){failed=false;renderMeta();renderList();renderHome();loadLive();return}
-  const b=e.target.closest('[data-fd]');if(!b)return;
-  setFilter(b.dataset.fk,b.dataset.fd);
-  if(!mq.matches)setView('list');
+  if(e.target.closest('[data-reload]')){failed=false;renderMeta();renderList();renderHome();loadLive()}
 });
 
 /* ---------- detail ---------- */
@@ -768,12 +709,11 @@ function renderSens(msg,bad){
   if(!API_URL){box.innerHTML='<div class="muted">Aktif setelah aplikasi terhubung ke backend Apps Script.</div>';return}
   if(sensShown&&sensShown.k===g.k){
     const d=sensShown.data,awal=[['Jenis KWH',g.kwh],['CV',g.cv],['Bank statement',g.bs],['Legalitas',g.lg]].filter(([k])=>!(k in d));
-    const wajib=['Jenis KWH','CV','Bank statement','Legalitas'];
-    const rows=[...awal,...Object.entries(d).filter(([k,v])=>v||wajib.includes(k))];
-    const baris=([k,v])=>`<div>${esc(k)}</div><div>${!ada(v)?NIHIL:isUrl(v)?`<a class="btn sm" href="${esc(v)}" target="_blank" rel="noopener">${ic('file')}Buka ${esc(k)}</a>`:`<span class="val">${esc(v)}</span>${cpi(v,k)}`}</div>`;
+    const rows=[...awal,...Object.entries(d)].filter(([,v])=>ada(v));
+    const baris=([k,v])=>`<div>${esc(k)}</div><div>${isUrl(v)?`<a class="btn sm" href="${esc(v)}" target="_blank" rel="noopener">${ic('file')}Buka ${esc(k)}</a>`:`<span class="val">${esc(v)}</span>${cpi(v,k)}`}</div>`;
     const kenal=GRUP.flatMap(x=>x[1]);
     const grup=[...GRUP.map(([t,ks])=>[t,ks.map(k=>rows.find(x=>x[0]===k)).filter(Boolean)]),['Lainnya',rows.filter(x=>!kenal.includes(x[0]))]].filter(x=>x[1].length);
-    box.innerHTML=`<div class="sgrup">${grup.map(([t,rs])=>`<section><h4>${t}</h4><div class="kv">${rs.map(baris).join('')}</div></section>`).join('')}</div>
+    box.innerHTML=`<div class="sgrup">${!grup.length?'<div class="muted">Tidak ada data sensitif untuk gerai ini.</div>':grup.map(([t,rs])=>`<section><h4>${t}</h4><div class="kv">${rs.map(baris).join('')}</div></section>`).join('')}</div>
       <div class="sbar"><button class="btn sm" type="button" id="lockBtn">${ic('lock')}Kunci lagi</button><button class="btn sm" type="button" id="extBtn">Perpanjang</button><span class="sisa" id="sisa"></span></div>`;
     hitung();
     return;
@@ -804,9 +744,8 @@ document.addEventListener('click',e=>{
 const PF={gf:['GoFood','#e4002b'],gr:['GrabFood','#00a651'],sf:['ShopeeFood','#ee4d2d'],tt:['TikTok Go','#00c2c7']};
 function platRows(o){
   const semua=[...['gf','gr','sf','tt'].map(k=>[...PF[k],...(o[k]||['','',''])]),['Qpon','#7c3aed',o.qp,'',o.ql],['ACI','#6b7280',o.aci,'',o.al]];
-  const isi=semua.filter(([,,nm,id,url])=>ada(nm)||ada(id)||isUrl(url)),nihil=semua.filter(x=>!isi.includes(x));
-  return (isi.length?`<div class="olist">${isi.map(([t,col,nm,id,url])=>`<div class="orow"><div class="pn"><i style="background:${col}"></i>${t}</div><div class="ob"><div class="nm">${ada(nm)?esc(nm):NIHIL}</div>${ada(id)?`<div class="id">${esc(id)}${cpi(id,'ID '+t)}</div>`:''}</div><div class="oa">${isUrl(url)?`<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Buka ${t}">${ic('ext')}<span>Buka<span class="pnm"> ${t}</span></span></a>`:'<span class="legend">Link belum diisi</span>'}</div></div>`).join('')}</div>`:'')+
-    (nihil.length?`<div class="onone">Belum diisi: ${nihil.map(x=>x[0]).join(', ')}</div>`:'');
+  const isi=semua.filter(([,,nm,id,url])=>ada(nm)||ada(id)||isUrl(url));
+  return isi.length?`<div class="olist">${isi.map(([t,col,nm,id,url])=>`<div class="orow"><div class="pn"><i style="background:${col}"></i>${t}</div><div class="ob"><div class="nm">${ada(nm)?esc(nm):''}</div>${ada(id)?`<div class="id">${esc(id)}${cpi(id,'ID '+t)}</div>`:''}</div><div class="oa">${isUrl(url)?`<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Buka ${t}">${ic('ext')}<span>Buka<span class="pnm"> ${t}</span></span></a>`:''}</div></div>`).join('')}</div>`:'<div class="muted">Tidak ada data.</div>';
 }
 
 function renderDetail(){
@@ -824,23 +763,23 @@ function renderDetail(){
   const [la,lo]=g.ll||[];
   const dir=g.ll?`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`:'';
   let h=`<div class="card hero">
-    <div class="hero-main"><h2>${esc(g.n)}</h2><div class="chips"><span class="code">${esc(g.k)}</span>${g.id?`<span class="code">ID ${esc(g.id)}</span>`:''}<span class="chip">${ic('user')}${esc(g.kc)||'Kacab belum diisi'}</span></div></div>
-    <div class="acts">${dir?`<a class="btn pri" href="${dir}" target="_blank" rel="noopener">${ic('nav')}Rute</a>`:''}${g.hp?`<a class="btn" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">${ic('phone')}WhatsApp</a>`:''}<button class="btn" type="button" id="cpBtn">${ic('copy')}Salin ringkasan</button></div>${kosong(g).length?`<div class="miss"><b>${kosong(g).length} data belum diisi:</b> ${esc(kosong(g).map(c=>c[1]).join(', '))}</div>`:''}</div>
+    <div class="hero-main"><h2>${esc(g.n)}</h2><div class="chips"><span class="code">${esc(g.k)}</span>${g.id?`<span class="code">ID ${esc(g.id)}</span>`:''}${ada(g.kc)?`<span class="chip">${ic('user')}${esc(g.kc)}</span>`:''}</div></div>
+    <div class="acts">${dir?`<a class="btn pri" href="${dir}" target="_blank" rel="noopener">${ic('nav')}Rute</a>`:''}${g.hp?`<a class="btn" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">${ic('phone')}WhatsApp</a>`:''}<button class="btn" type="button" id="cpBtn">${ic('copy')}Salin ringkasan</button></div></div>
   <div class="cards">
    <section class="card sec" id="s-lok"><h3>${ic('pin')}Lokasi</h3><div class="kv">
-      <div>Alamat</div><div>${ada(g.al)?esc(g.al)+cpi(g.al,'alamat'):NIHIL}</div>
-      <div>Koordinat</div><div>${g.ll?`<a class="num" href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">${la.toFixed(6)}, ${lo.toFixed(6)}</a>${cpi(la+', '+lo,'koordinat')}`:NIHIL}</div></div>
+      ${ada(g.al)?`<div>Alamat</div><div>${esc(g.al)}${cpi(g.al,'alamat')}</div>`:''}
+      ${g.ll?`<div>Koordinat</div><div><a class="num" href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">${la.toFixed(6)}, ${lo.toFixed(6)}</a>${cpi(la+', '+lo,'koordinat')}</div>`:''}</div>${ada(g.al)||g.ll||isUrl(g.gmb)?'':'<div class="muted">Tidak ada data.</div>'}
       ${g.ll?`<iframe class="gm" title="Google Maps ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${la},${lo}&z=17&output=embed"></iframe>`:''}
-      <div class="docs">${isUrl(g.gmb)?`<a class="btn sm" href="${esc(g.gmb)}" target="_blank" rel="noopener">${ic('store')}Buka GMB</a>`:'<span class="muted">GMB belum diisi</span>'}</div></section>
+      ${isUrl(g.gmb)?`<div class="docs"><a class="btn sm" href="${esc(g.gmb)}" target="_blank" rel="noopener">${ic('store')}Buka GMB</a></div>`:''}</section>
    <div class="col"><section class="card sec" id="s-kon"><h3>${ic('phone')}Kontak</h3><div class="kv">
-      <div>HP gerai</div><div>${wa(g.hp,'HP gerai')}${g.hp&&g.pv?` <span class="muted" style="white-space:nowrap">${esc(g.pv)}</span>`:''}</div>
-      <div>Kacab</div><div>${esc(g.kc)||NIHIL}${g.kp?`<br>${wa(g.kp,'HP kacab')}`:''}</div>
-      <div>Email</div><div>${ada(g.em)?`<a ${mail(g.em)} title="Kirim email">${esc(g.em)}</a>${cpi(g.em,'email')}`:NIHIL}</div></div></section>
+      ${g.hp?`<div>HP gerai</div><div>${wa(g.hp,'HP gerai')}${g.pv?` <span class="muted" style="white-space:nowrap">${esc(g.pv)}</span>`:''}</div>`:''}
+      ${ada(g.kc)?`<div>Kacab</div><div>${esc(g.kc)}${g.kp?`<br>${wa(g.kp,'HP kacab')}`:''}</div>`:''}
+      ${ada(g.em)?`<div>Email</div><div><a ${mail(g.em)} title="Kirim email">${esc(g.em)}</a>${cpi(g.em,'email')}</div>`:''}</div>${g.hp||ada(g.kc)||ada(g.em)?'':'<div class="muted">Tidak ada data.</div>'}</section>
    <section class="card sec" id="s-tim"><h3>${ic('users')}Tim gerai (${g.tm.length})</h3>`;
-  h+=g.tm.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th></tr></thead><tbody>${g.tm.map(t=>`<tr><td>${esc(t[0])}</td><td><span class="role${/Kepala/i.test(t[1])?' ka':''}">${esc(t[1])}</span></td><td class="n" style="white-space:nowrap">${wa(t[2],'HP '+t[0])}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Belum diisi</div>';
+  h+=g.tm.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th></tr></thead><tbody>${g.tm.map(t=>`<tr><td>${esc(t[0])}</td><td><span class="role${/Kepala/i.test(t[1])?' ka':''}">${esc(t[1])}</span></td><td class="n" style="white-space:nowrap">${wa(t[2],'HP '+t[0])}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Tidak ada data.</div>';
   h+=`</section></div><section class="card sec span" id="s-onl"><h3>${ic('bag')}Online food</h3>`;
   if(g.on)h+=platRows(g.on);
-  else h+='<div class="muted">Belum diisi</div>';
+  else h+='<div class="muted">Tidak ada data.</div>';
   h+=`</section><section class="card sec span" id="s-sen"><h3>${ic('lock')}Data sensitif</h3><div class="sens" id="sensBox"></div></section></div>`;
   el.innerHTML=h;
   $('#cpBtn').onclick=e=>copyText(summary(g),e.currentTarget);
@@ -855,21 +794,6 @@ const kmBetween=(a,b)=>{
   const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;
   return 2*R*Math.asin(Math.sqrt(h));
 };
-/* warna tetap per kacab (urut nama), tidak berubah saat disaring */
-const PALET=['#1f77b4','#e67e00','#2a9d4a','#8e44ad','#d6277f','#00a3a3','#8c564b','#d9b300','#3b3fb6','#7a8b00','#e8543f','#5b6b7d'];
-let WARNA={};
-const warna=g=>WARNA[g.kc]||'#9aa3af';
-function ikonGabung(c){
-  const n={},ms=c.getAllChildMarkers();ms.forEach(m=>{const w=m.options.fillColor;n[w]=(n[w]||0)+1});
-  let a=0;const seg=Object.entries(n).sort((x,y)=>y[1]-x[1]).map(([w,j])=>{const b=a;a+=j/ms.length*360;return `${w} ${b}deg ${a}deg`});
-  const d=ms.length<10?36:ms.length<50?42:50;
-  return L.divIcon({html:`<div class="clus" style="width:${d}px;height:${d}px;background:conic-gradient(${seg.join(',')})"><span>${ms.length}</span></div>`,className:'',iconSize:[d,d]});
-}
-function renderLegenda(){
-  const kc=$('#fKacab').value,n={};GERAI.forEach(g=>{if(g.ll)n[g.kc]=(n[g.kc]||0)+1});
-  $('#mapLeg').innerHTML=Object.keys(WARNA).map(k=>`<button type="button" data-lk="${esc(k)}" aria-pressed="${k===kc}"><i style="background:${WARNA[k]}"></i>${esc(k)} <span class="muted num">${n[k]||0}</span></button>`).join('');
-}
-$('#mapLeg').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b)return;const k=b.dataset.lk;$('#fKacab').value=$('#fKacab').value===k?'':k;onFilter();const n=[...document.querySelectorAll('#mapLeg button')].find(x=>x.dataset.lk===k);if(n)n.focus()});
 const fmtKm=d=>d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km';
 function nearest(n){
   if(!geoOrigin)return[];
@@ -965,7 +889,7 @@ async function drawGoogle(fit){
   if(gOrigin){gOrigin.map=null;gOrigin=null}
   rows.forEach(g=>{
     const on=g.k===sel,pos={lat:g.ll[0],lng:g.ll[1]};
-    const pin=new PinElement({background:warna(g),borderColor:on?'#111111':'#ffffff',glyphColor:'#ffffff',scale:on?1.3:1});
+    const pin=new PinElement({background:on?'#111111':'#c8102e',borderColor:'#ffffff',glyphColor:'#ffffff',scale:on?1.3:1});
     const m=new AdvancedMarkerElement({map:gmap,position:pos,title:g.n+' ('+g.k+')',content:pin.element,zIndex:on?999:1});
     m.addListener('click',()=>showG(g,m));
     gMarkers.push(m);gByK[g.k]=m;
@@ -976,7 +900,7 @@ async function drawGoogle(fit){
   }
   const fb=new LatLngBounds();let nf=0;
   (geoOrigin?[geoOrigin.ll,...nearest(5).map(x=>x.g.ll)]:rows.map(g=>g.ll)).forEach(p=>{fb.extend({lat:p[0],lng:p[1]});nf++});
-  $('#plotInfo').textContent=`Google Maps · ${rows.length} titik dari ${filtered().length} gerai`;
+  $('#plotInfo').textContent=`Google Maps · ${rows.length} gerai di peta`;
   if(fit&&nf){gmap.fitBounds(fb,60);google.maps.event.addListenerOnce(gmap,'idle',()=>{if(gmap.getZoom()>17)gmap.setZoom(17)})}
 }
 function drawLeaflet(fit){
@@ -988,7 +912,7 @@ function drawLeaflet(fit){
     const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri'});
     esri.addTo(map);
     L.control.layers({'Peta (Esri)':esri,'Satelit':sat}).addTo(map);L.control.scale({imperial:false}).addTo(map);
-    layer=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:16,showCoverageOnHover:false,spiderfyOnMaxZoom:true,iconCreateFunction:ikonGabung}).addTo(map);
+    layer=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:16,showCoverageOnHover:false,spiderfyOnMaxZoom:true}).addTo(map);
   }
   setTimeout(()=>map.invalidateSize(),50);
   layer.clearLayers();markers={};
@@ -996,7 +920,7 @@ function drawLeaflet(fit){
   const rows=filtered().filter(g=>g.ll);
   rows.forEach(g=>{
     const on=g.k===sel;
-    const m=L.circleMarker(g.ll,{radius:on?11:7,color:on?'#111827':'#fff',weight:on?4:2,fillColor:warna(g),fillOpacity:1}).addTo(layer);
+    const m=L.circleMarker(g.ll,{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#111':'#c8102e',fillOpacity:.9}).addTo(layer);
     m.bindPopup(popupHtml(g),{maxWidth:280});markers[g.k]=m;
   });
   if(geoOrigin){
@@ -1004,11 +928,10 @@ function drawLeaflet(fit){
     originLayer.bindTooltip(geoOrigin.label,{direction:'top',offset:[0,-8]});
   }
   const pts=geoOrigin?[geoOrigin.ll,...nearest(5).map(x=>x.g.ll)]:rows.map(g=>g.ll);
-  $('#plotInfo').textContent=`${rows.length} titik dari ${filtered().length} gerai`+(GMAPS_KEY&&gFailed?' · API key Google Maps ditolak, memakai peta Esri':'');
+  $('#plotInfo').textContent=`${rows.length} gerai di peta`+(GMAPS_KEY&&gFailed?' · API key Google Maps ditolak, memakai peta Esri':'');
   if(fit&&pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:16});
 }
 async function drawMap(fit){
-  renderLegenda();
   const want=GMAPS_KEY&&!gFailed?'google':'leaflet';
   if(mapKind&&mapKind!==want){resetMapEl()}
   mapKind=want;
@@ -1024,7 +947,7 @@ function openGerai(k){
   else if(map){const m=markers[g.k];if(m)layer.zoomToShowLayer(m,()=>m.openPopup())}
 }
 function focusSel(){
-  const g=idx[low(sel)];if(!g||!g.ll||geoOrigin)return;
+  const g=idx[low(sel)];if(!g||!g.ll||geoOrigin||!filtered().includes(g))return;
   if(gmap){gmap.setCenter({lat:g.ll[0],lng:g.ll[1]});gmap.setZoom(16)}else if(map){map.setView(g.ll,16)}
 }
 document.addEventListener('click',e=>{
