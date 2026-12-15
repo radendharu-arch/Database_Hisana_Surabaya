@@ -474,7 +474,7 @@ function renderSens(msg,bad){
       `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn sm" type="button" id="lockBtn">${ic('lock')}Kunci lagi</button><span class="legend">Tersembunyi otomatis dalam 60 detik</span></div>`;
     return;
   }
-  box.innerHTML=`<form id="pinForm" autocomplete="off"><input type="password" id="pinIn" inputmode="numeric" placeholder="Masukkan PIN" aria-label="PIN data sensitif" ${pinMem?'':'required'}><button class="btn pri" type="submit" id="pinGo">${ic('lock')}Tampilkan</button></form><div class="msg ${bad?'bad':'muted'}" id="pinMsg">${esc(msg||'ID PLN, ID PDAM, rekening, username dan PIN akun online.')}</div>`;
+  box.innerHTML=`<form id="pinForm" autocomplete="off"><input type="password" id="pinIn" inputmode="numeric" placeholder="Masukkan PIN" aria-label="PIN data sensitif" ${pinMem?'':'required'}><button class="btn pri" type="submit" id="pinGo">${ic('lock')}Tampilkan</button></form><div class="msg ${bad?'bad':'muted'}" id="pinMsg">${esc(msg||'ID PLN, ID PDAM, ID internet, rekening, username dan PIN akun online.')}</div>`;
 }
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='pinForm')return;
@@ -504,7 +504,7 @@ function platform(key,v){
 function qponCard(o){
   return `<div class="pf"><header><i style="background:#7c3aed"></i>Qpon</header><div class="nm">${esc(o.qp)||'<span class="muted">Nama belum diisi</span>'}</div>${isUrl(o.ql)?`<a class="btn sm" style="justify-self:start" href="${esc(o.ql)}" target="_blank" rel="noopener">${ic('ext')}Buka Qpon</a>`:'<span class="legend">Belum ada link di sheet</span>'}</div>`;
 }
-function aciCard(o){return `<div class="pf"><header><i style="background:#6b7280"></i>ACI</header><div class="nm">${esc(o.aci)||'<span class="muted">Nama belum diisi</span>'}</div></div>`}
+function aciCard(o){return `<div class="pf"><header><i style="background:#6b7280"></i>ACI</header><div class="nm">${esc(o.aci)||'<span class="muted">Nama belum diisi</span>'}</div>${isUrl(o.al)?`<a class="btn sm" style="justify-self:start" href="${esc(o.al)}" target="_blank" rel="noopener">${ic('ext')}Buka ACI</a>`:'<span class="legend">Belum ada link di sheet</span>'}</div>`}
 function doc(label,url){return isUrl(url)?`<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">${ic('file')}${label}</a>`:`<span class="chip off">${label} belum ada</span>`}
 function renderDetail(){
   const el=$('#detail');
@@ -526,7 +526,7 @@ function renderDetail(){
       <div>Koordinat</div><div>${g.ll?`<a class="num" href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">${la.toFixed(6)}, ${lo.toFixed(6)}</a>`:'<span class="muted">Belum diisi</span>'}</div></div>
       ${g.ll?`<iframe class="gm" title="Google Maps ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${la},${lo}&z=17&output=embed"></iframe>`:''}</section>
    <section class="card sec"><h3>${ic('phone')}Kontak dan dokumen</h3><div class="kv">
-      <div>HP gerai</div><div>${wa(g.hp)}</div>
+      <div>HP gerai</div><div>${wa(g.hp)}${g.hp&&g.pv?` · ${esc(g.pv)}`:''}</div>
       <div>Kacab</div><div>${esc(g.kc)||'-'}${g.kp?` · ${wa(g.kp)}`:''}</div>
       <div>Email</div><div>${esc(g.em)||'<span class="muted">-</span>'}</div>
       <div>Jenis KWH</div><div>${esc(g.kwh)||'-'}</div>
