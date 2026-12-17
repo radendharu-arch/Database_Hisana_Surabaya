@@ -249,7 +249,7 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
 .st{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--surface2);color:var(--mute)}
 .st.ok{background:var(--ok-soft);color:var(--ok)}.st.warn{background:var(--warn-soft);color:var(--warn)}.st.bad{background:var(--accent-soft);color:var(--bad)}
 .item .st{flex:none;font-size:11px;padding:1px 7px}
-#fStatus[hidden]+#fKontrak{grid-column:1/-1}
+#fStatus{grid-column:1/-1}
 .exl{display:grid;gap:0}
 .exr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
 .exr:first-child{border-top:0;padding-top:0}.exr:last-child{padding-bottom:0}
@@ -400,7 +400,7 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
     <aside class="card side">
       <div class="side-head">
         <div class="field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Cari gerai, kru, no. HP, alamat" aria-label="Cari gerai" autocomplete="off"></div>
-        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option><option value="h">Urut: kontrak habis</option><option value="b">Urut: terbaru buka</option></select><select id="fStatus" aria-label="Filter status gerai" hidden></select><select id="fKontrak" aria-label="Filter status kontrak" hidden></select></div>
+        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option><option value="h">Urut: kontrak habis</option><option value="b">Urut: terbaru buka</option></select><select id="fStatus" aria-label="Filter status gerai" hidden></select></div>
         <div class="stat"><span><span id="count"></span><button class="linkbtn" id="fClear" type="button" aria-label="Hapus filter" title="Hapus filter" hidden>Hapus filter</button></span><button class="btn sm" id="xlsBtn" type="button" title="Unduh daftar yang sedang tampil ke Excel" hidden><svg class="i"><use href="#i-down"/></svg>Excel</button></div>
       </div>
       <div id="list" role="listbox" aria-label="Daftar gerai"></div>
@@ -560,12 +560,9 @@ function setData(arr){
   if(kacabs.includes(cur))$('#fKacab').value=cur;
   const fs=$('#fStatus'),scur=fs.value,nt=GERAI.filter(tutup).length;
   fs.hidden=!adaStatus();
-  fs.innerHTML=`<option value="">Aktif dan tutup</option><option value="1">Gerai aktif (${GERAI.length-nt})</option><option value="0">Gerai tutup (${nt})</option>`;
+  fs.innerHTML=`<option value="">Semua gerai (${GERAI.length})</option><option value="1">Gerai aktif (${GERAI.length-nt})</option><option value="0">Gerai tutup (${nt})</option>`;
   fs.value=fs.hidden?'':scur;
-  const ks=$('#fKontrak'),kcur=ks.value,jml={};GERAI.forEach(g=>{const s=stKontrak(g);jml[s]=(jml[s]||0)+1});
-  ks.hidden=!adaKontrak();$('#dnav [data-j=s-ktr]').hidden=!(adaKontrak()||ktErr);
-  ks.innerHTML='<option value="">Semua status kontrak</option>'+Object.keys(KST).filter(k=>jml[k]&&k!=='tutup').map(k=>`<option value="${k}">Kontrak: ${KST[k][0].toLowerCase()} (${jml[k]})</option>`).join('');
-  ks.value=!ks.hidden&&jml[kcur]?kcur:'';
+  $('#dnav [data-j=s-ktr]').hidden=!(adaKontrak()||ktErr);
   if(sel&&!idx[low(sel)])sel=null;
   if(!sel&&hashPending){const hg=idx[location.hash.slice(1).toLowerCase()];if(hg){sel=hg.k;hashPending=false;setView('detail')}}
   renderMeta();renderList();
@@ -648,9 +645,9 @@ function kunci(){
 }
 const alasan=(g,q)=>!q||dasar(g).includes(q)?'':(lain(g).find(x=>low(x[1]).includes(q))||[''])[0];
 function filtered(){
-  const q=kunci(),kc=$('#fKacab').value,ks=$('#fKontrak').value,fs=$('#fStatus').value;
+  const q=kunci(),kc=$('#fKacab').value,fs=$('#fStatus').value;
   const u=$('#fUrut').value,cmp=(a,b)=>String(a||'').localeCompare(String(b||''),'id',{numeric:true});
-  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!ks||stKontrak(g)===ks)&&(!fs||String(g.st)===fs)&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
+  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!fs||String(g.st)===fs)&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
   return u==='n'?f.sort((a,b)=>cmp(a.n,b.n)):u==='k'?f.sort((a,b)=>cmp(a.k,b.k)):u==='h'?f.sort((a,b)=>cmp(a.kt?a.kt.b:'9999',b.kt?b.kt.b:'9999')):u==='b'?f.sort((a,b)=>cmp(b.tb||'',a.tb||'')):f;
 }
 function renderList(){
@@ -658,7 +655,7 @@ function renderList(){
   const q=kunci();
   $('#count').innerHTML=GERAI.length?(rows.length===GERAI.length?`<b>${rows.length}</b> gerai`:`<b>${rows.length}</b>/${GERAI.length} gerai`):'';
   $('#xlsBtn').hidden=!rows.length;
-  $('#fClear').hidden=!($('#q').value||$('#fKacab').value||$('#fKontrak').value||$('#fStatus').value);
+  $('#fClear').hidden=!($('#q').value||$('#fKacab').value||$('#fStatus').value);
   let h;
   if(!GERAI.length)h=API_URL?(gateOn?'<div class="empty">Masukkan kode akses untuk melihat data.</div>':failed?'<div class="empty"><h3>Data gagal dimuat</h3>Cek koneksi, lalu tekan tombol muat ulang di atas.</div>':'<div class="empty">Memuat data dari Google Sheet...</div>'):'<div class="empty"><h3>Belum terhubung</h3>Isi <span class="code">API_URL</span> di file ini dengan alamat Web App Apps Script.</div>';
   else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div>${stGerai(g)}</div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
@@ -710,12 +707,11 @@ $('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.t
 function onFilter(){renderList();if(view==='map'){renderNear();drawMap(true)}}
 $('#q').addEventListener('input',onFilter);
 $('#fKacab').addEventListener('change',onFilter);
-$('#fKontrak').addEventListener('change',onFilter);
 $('#fStatus').addEventListener('change',onFilter);
 try{$('#fUrut').value=localStorage.getItem('hsr-urut')||''}catch(e){}
 if($('#fUrut').selectedIndex<0)$('#fUrut').value='';
 $('#fUrut').addEventListener('change',()=>{try{localStorage.setItem('hsr-urut',$('#fUrut').value)}catch(e){}renderList();$('#list').scrollTop=0});
-$('#fClear').onclick=()=>{$('#q').value='';$('#fKacab').value='';$('#fKontrak').value='';$('#fStatus').value='';onFilter();$('#list').scrollTop=0};
+$('#fClear').onclick=()=>{$('#q').value='';$('#fKacab').value='';$('#fStatus').value='';onFilter();$('#list').scrollTop=0};
 
 /* ---------- unduh Excel (.xlsx) dari daftar yang sedang tampil ---------- */
 function buatXlsx(baris,lebar){
