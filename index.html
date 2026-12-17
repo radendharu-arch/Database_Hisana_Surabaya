@@ -249,7 +249,7 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
 .st{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--surface2);color:var(--mute)}
 .st.ok{background:var(--ok-soft);color:var(--ok)}.st.warn{background:var(--warn-soft);color:var(--warn)}.st.bad{background:var(--accent-soft);color:var(--bad)}
 .item .st{flex:none;font-size:11px;padding:1px 7px}
-#fKontrak{grid-column:1/-1}
+#fStatus[hidden]+#fKontrak{grid-column:1/-1}
 .lipat{border-top:1px solid var(--line)}
 .lipat summary{cursor:pointer;font-weight:700;font-size:13px;padding:12px 2px;min-height:44px;display:list-item}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}
@@ -396,7 +396,7 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
     <aside class="card side">
       <div class="side-head">
         <div class="field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Cari gerai, kru, no. HP, alamat" aria-label="Cari gerai" autocomplete="off"></div>
-        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option><option value="h">Urut: kontrak habis</option><option value="b">Urut: terbaru buka</option></select><select id="fKontrak" aria-label="Filter status kontrak" hidden></select></div>
+        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option><option value="h">Urut: kontrak habis</option><option value="b">Urut: terbaru buka</option></select><select id="fStatus" aria-label="Filter status gerai" hidden></select><select id="fKontrak" aria-label="Filter status kontrak" hidden></select></div>
         <div class="stat"><span><span id="count"></span><button class="linkbtn" id="fClear" type="button" aria-label="Hapus filter" title="Hapus filter" hidden>Hapus filter</button></span><button class="btn sm" id="xlsBtn" type="button" title="Unduh daftar yang sedang tampil ke Excel" hidden><svg class="i"><use href="#i-down"/></svg>Excel</button></div>
       </div>
       <div id="list" role="listbox" aria-label="Daftar gerai"></div>
@@ -510,16 +510,18 @@ const selisih=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const rp=n=>'Rp '+Number(n).toLocaleString('id-ID');
 function umurBln(tb){const t=hariIni();return Math.max(0,(+t.slice(0,4)-+tb.slice(0,4))*12+(+t.slice(5,7)-+tb.slice(5,7))-(t.slice(8)<tb.slice(8)?1:0))}
 function umurTxt(tb){if(tb>hariIni())return 'Belum buka';const n=umurBln(tb),y=Math.floor(n/12),b=n%12;return [y?y+' tahun':'',b?b+' bulan':''].filter(Boolean).join(' ')||'Kurang dari 1 bulan'}
-const KST={aktif:['Aktif','ok'],segera:['Segera habis','warn'],lewat:['Lewat','bad'],kosong:['Belum ada data','']};
-function stKontrak(g){if(!g.kt)return 'kosong';const n=selisih(hariIni(),g.kt.b);return n<0?'lewat':n<=SEGERA?'segera':'aktif'}
+const tutup=g=>g.st===0,adaStatus=()=>GERAI.some(g=>g.st===0||g.st===1);
+const stGerai=g=>g.st===1?'<span class="st ok">Aktif</span>':g.st===0?'<span class="st bad">Tutup</span>':'';
+const KST={aktif:['Aktif','ok'],segera:['Segera habis','warn'],lewat:['Lewat','bad'],kosong:['Belum ada data',''],tutup:['Gerai tutup','']};
+function stKontrak(g){if(tutup(g))return 'tutup';if(!g.kt)return 'kosong';const n=selisih(hariIni(),g.kt.b);return n<0?'lewat':n<=SEGERA?'segera':'aktif'}
 const adaKontrak=()=>GERAI.some(g=>g.tb||g.kt);
 function kontrakHtml(g){
   const st=stKontrak(g),[t,c]=KST[st],n=g.kt?selisih(hariIni(),g.kt.b):0;
   const b=[];
-  if(g.tb)b.push(['Tanggal buka',`${fmtTgl(g.tb)}<small>${g.ts?'Tanggal opening':'Perkiraan dari sewa pertama'}</small>`],['Usia gerai',umurTxt(g.tb)]);
+  if(g.tb)b.push(['Tanggal buka',`${fmtTgl(g.tb)}<small>${g.ts?'Tanggal opening':'Perkiraan dari sewa pertama'}</small>`],...(tutup(g)?[]:[['Usia gerai',umurTxt(g.tb)]]));
   if(g.ls)b.push(['Di lokasi ini sejak',`${fmtTgl(g.ls)}<small>Pernah pindah lokasi</small>`]);
-  b.push(['Status kontrak',`<span class="st ${c}">${t}</span>${g.kt?`<small>${n<0?`Lewat ${-n} hari, perpanjangan belum tercatat`:n===0?'Habis hari ini':`Sisa ${n>365?(n/365.25).toFixed(1).replace('.',',')+' tahun':n+' hari'}`}</small>`:''}`]);
-  if(g.kt)b.push(['Masa kontrak',`${fmtTgl(g.kt.a)} s/d ${fmtTgl(g.kt.b)}${g.kt.nx?`<small>Kontrak berikutnya mulai ${fmtTgl(g.kt.nx)}</small>`:''}`]);
+  b.push(['Status kontrak',`<span class="st ${c}">${t}</span>${g.kt&&!tutup(g)?`<small>${n<0?`Lewat ${-n} hari, perpanjangan belum tercatat`:n===0?'Habis hari ini':`Sisa ${n>365?(n/365.25).toFixed(1).replace('.',',')+' tahun':n+' hari'}`}</small>`:''}`]);
+  if(g.kt)b.push([tutup(g)?'Kontrak terakhir':'Masa kontrak',`${fmtTgl(g.kt.a)} s/d ${fmtTgl(g.kt.b)}${g.kt.nx?`<small>Kontrak berikutnya mulai ${fmtTgl(g.kt.nx)}</small>`:''}`]);
   return `<dl class="ktgrid">${b.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
 /* riwayat kontrak dan dokumen CV: hanya tampil setelah PIN benar */
@@ -546,9 +548,13 @@ function setData(arr){
   const cur=$('#fKacab').value;
   $('#fKacab').innerHTML=`<option value="">Semua kacab (${kacabs.length})</option>`+kacabs.map(k=>`<option value="${esc(k)}">${esc(k)} (${GERAI.filter(g=>g.kc===k).length})</option>`).join('');
   if(kacabs.includes(cur))$('#fKacab').value=cur;
+  const fs=$('#fStatus'),scur=fs.value,nt=GERAI.filter(tutup).length;
+  fs.hidden=!adaStatus();
+  fs.innerHTML=`<option value="">Aktif dan tutup</option><option value="1">Gerai aktif (${GERAI.length-nt})</option><option value="0">Gerai tutup (${nt})</option>`;
+  fs.value=fs.hidden?'':scur;
   const ks=$('#fKontrak'),kcur=ks.value,jml={};GERAI.forEach(g=>{const s=stKontrak(g);jml[s]=(jml[s]||0)+1});
   ks.hidden=!adaKontrak();$('#dnav [data-j=s-ktr]').hidden=!(adaKontrak()||ktErr);
-  ks.innerHTML='<option value="">Semua status kontrak</option>'+Object.keys(KST).filter(k=>jml[k]).map(k=>`<option value="${k}">Kontrak: ${KST[k][0].toLowerCase()} (${jml[k]})</option>`).join('');
+  ks.innerHTML='<option value="">Semua status kontrak</option>'+Object.keys(KST).filter(k=>jml[k]&&k!=='tutup').map(k=>`<option value="${k}">Kontrak: ${KST[k][0].toLowerCase()} (${jml[k]})</option>`).join('');
   ks.value=!ks.hidden&&jml[kcur]?kcur:'';
   if(sel&&!idx[low(sel)])sel=null;
   if(!sel&&hashPending){const hg=idx[location.hash.slice(1).toLowerCase()];if(hg){sel=hg.k;hashPending=false;setView('detail')}}
@@ -632,9 +638,9 @@ function kunci(){
 }
 const alasan=(g,q)=>!q||dasar(g).includes(q)?'':(lain(g).find(x=>low(x[1]).includes(q))||[''])[0];
 function filtered(){
-  const q=kunci(),kc=$('#fKacab').value,ks=$('#fKontrak').value;
+  const q=kunci(),kc=$('#fKacab').value,ks=$('#fKontrak').value,fs=$('#fStatus').value;
   const u=$('#fUrut').value,cmp=(a,b)=>String(a||'').localeCompare(String(b||''),'id',{numeric:true});
-  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!ks||stKontrak(g)===ks)&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
+  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!ks||stKontrak(g)===ks)&&(!fs||String(g.st)===fs)&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
   return u==='n'?f.sort((a,b)=>cmp(a.n,b.n)):u==='k'?f.sort((a,b)=>cmp(a.k,b.k)):u==='h'?f.sort((a,b)=>cmp(a.kt?a.kt.b:'9999',b.kt?b.kt.b:'9999')):u==='b'?f.sort((a,b)=>cmp(b.tb||'',a.tb||'')):f;
 }
 function renderList(){
@@ -642,11 +648,10 @@ function renderList(){
   const q=kunci();
   $('#count').innerHTML=GERAI.length?(rows.length===GERAI.length?`<b>${rows.length}</b> gerai`:`<b>${rows.length}</b>/${GERAI.length} gerai`):'';
   $('#xlsBtn').hidden=!rows.length;
-  $('#fClear').hidden=!($('#q').value||$('#fKacab').value||$('#fKontrak').value);
-  const bdg=g=>{const s=stKontrak(g);return s==='segera'||s==='lewat'?`<span class="st ${KST[s][1]}">${s==='lewat'?'Kontrak lewat':selisih(hariIni(),g.kt.b)+' hari'}</span>`:''};
+  $('#fClear').hidden=!($('#q').value||$('#fKacab').value||$('#fKontrak').value||$('#fStatus').value);
   let h;
   if(!GERAI.length)h=API_URL?(gateOn?'<div class="empty">Masukkan kode akses untuk melihat data.</div>':failed?'<div class="empty"><h3>Data gagal dimuat</h3>Cek koneksi, lalu tekan tombol muat ulang di atas.</div>':'<div class="empty">Memuat data dari Google Sheet...</div>'):'<div class="empty"><h3>Belum terhubung</h3>Isi <span class="code">API_URL</span> di file ini dengan alamat Web App Apps Script.</div>';
-  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div>${bdg(g)}</div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
+  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div>${stGerai(g)}</div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
   $('#list').innerHTML=h;
   renderPos();
 }
@@ -696,10 +701,11 @@ function onFilter(){renderList();if(view==='map'){renderNear();drawMap(true)}}
 $('#q').addEventListener('input',onFilter);
 $('#fKacab').addEventListener('change',onFilter);
 $('#fKontrak').addEventListener('change',onFilter);
+$('#fStatus').addEventListener('change',onFilter);
 try{$('#fUrut').value=localStorage.getItem('hsr-urut')||''}catch(e){}
 if($('#fUrut').selectedIndex<0)$('#fUrut').value='';
 $('#fUrut').addEventListener('change',()=>{try{localStorage.setItem('hsr-urut',$('#fUrut').value)}catch(e){}renderList();$('#list').scrollTop=0});
-$('#fClear').onclick=()=>{$('#q').value='';$('#fKacab').value='';$('#fKontrak').value='';onFilter();$('#list').scrollTop=0};
+$('#fClear').onclick=()=>{$('#q').value='';$('#fKacab').value='';$('#fKontrak').value='';$('#fStatus').value='';onFilter();$('#list').scrollTop=0};
 
 /* ---------- unduh Excel (.xlsx) dari daftar yang sedang tampil ---------- */
 function buatXlsx(baris,lebar){
@@ -730,9 +736,9 @@ $('#xlsBtn').onclick=()=>{
   const rows=filtered();if(!rows.length)return;
   const l=(g,k)=>g.on&&g.on[k]&&isUrl(g.on[k][2])?g.on[k][2]:'';
   /* data sensitif (KWH, CV, bank statement, legalitas, harga sewa, dokumen CV, PIN, dll.) sengaja tidak ikut */
-  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood','Tanggal buka','Sumber tanggal','Usia (tahun)','Di lokasi ini sejak','Kontrak mulai','Kontrak habis','Status kontrak'],
-    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf'),g.tb||'',g.tb?(g.ts?'Opening asli':'Perkiraan sewa pertama'):'',g.tb?Math.round(umurBln(g.tb)/1.2)/10:'',g.ls||'',g.kt?g.kt.a:'',g.kt?g.kt.b:'',adaKontrak()?KST[stKontrak(g)][0]:''])];
-  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28,13,22,12,18,13,13,16]));
+  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood','Status gerai','Tanggal buka','Sumber tanggal','Usia (tahun)','Di lokasi ini sejak','Kontrak mulai','Kontrak habis','Status kontrak'],
+    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf'),g.st===1?'Aktif':g.st===0?'Tutup':'',g.tb||'',g.tb?(g.ts?'Opening asli':'Perkiraan sewa pertama'):'',g.tb?Math.round(umurBln(g.tb)/1.2)/10:'',g.ls||'',g.kt?g.kt.a:'',g.kt?g.kt.b:'',adaKontrak()?KST[stKontrak(g)][0]:''])];
+  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28,12,13,22,12,18,13,13,16]));
   a.href=u;a.download=`Data_Gerai_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}_${rows.length}_gerai.xlsx`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
 };
@@ -829,7 +835,7 @@ function renderDetail(){
   const [la,lo]=g.ll||[];
   const dir=g.ll?`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`:'';
   let h=`<div class="card hero${g.ft&&g.ft.length?' adafoto':''}">
-    <div class="hero-main"><h2>${esc(g.n)}</h2><div class="hmeta"><span class="tag">${esc(g.k)}</span>${g.id?`<span>ID ${esc(g.id)}</span>`:''}${ada(g.kc)?`<span>${esc(g.kc)}</span>`:''}</div>${g.ft&&g.ft.length?`<div class="foto">${g.ft.map((id,i)=>`<a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener" title="Buka foto"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000" alt="Foto ${i+1} ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="const c=this.closest('.hero');this.parentElement.remove();if(!c.querySelector('.foto a'))c.classList.remove('adafoto')"></a>`).join('')}</div>`:''}${ada(g.al)?`<p class="addr">${esc(g.al)}${cpi(g.al,'alamat')}</p>`:''}</div>
+    <div class="hero-main"><h2>${esc(g.n)}</h2><div class="hmeta"><span class="tag">${esc(g.k)}</span>${stGerai(g)}${g.id?`<span>ID ${esc(g.id)}</span>`:''}${ada(g.kc)?`<span>${esc(g.kc)}</span>`:''}</div>${g.ft&&g.ft.length?`<div class="foto">${g.ft.map((id,i)=>`<a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener" title="Buka foto"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000" alt="Foto ${i+1} ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="const c=this.closest('.hero');this.parentElement.remove();if(!c.querySelector('.foto a'))c.classList.remove('adafoto')"></a>`).join('')}</div>`:''}${ada(g.al)?`<p class="addr">${esc(g.al)}${cpi(g.al,'alamat')}</p>`:''}</div>
     <div class="acts">${dir?`<a class="btn pri" href="${dir}" target="_blank" rel="noopener">${ic('nav')}Rute</a>`:''}${g.hp?`<a class="btn" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">${ic('phone')}WhatsApp</a>`:''}<button class="btn" type="button" id="cpBtn">${ic('copy')}<span>Salin<span class="xtra"> ringkasan</span></span></button></div></div>
   <div class="cards">
    <section class="card sec" id="s-lok"><h3>${ic('pin')}Lokasi</h3><div class="kv">
@@ -866,7 +872,7 @@ const kmBetween=(a,b)=>{
 const fmtKm=d=>d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km';
 function nearest(n){
   if(!geoOrigin)return[];
-  return filtered().filter(g=>g.ll).map(g=>({g,d:kmBetween(geoOrigin.ll,g.ll)})).sort((a,b)=>a.d-b.d).slice(0,n);
+  return filtered().filter(g=>g.ll&&!tutup(g)).map(g=>({g,d:kmBetween(geoOrigin.ll,g.ll)})).sort((a,b)=>a.d-b.d).slice(0,n);
 }
 function geoMsg(t,bad){const m=$('#geoMsg');m.textContent=t||'';m.className='geomsg '+(bad?'bad':'muted')}
 function renderNear(){
@@ -926,7 +932,7 @@ document.addEventListener('keydown',e=>{
 let gFailed=false,gPromise=null,gmap=null,gInfo=null,gMarkers=[],gByK={},gOrigin=null,map=null,layer=null,markers={},originLayer=null,mapKind=null;
 const popupHtml=g=>{
   const dist=geoOrigin?`<div><b>${fmtKm(kmBetween(geoOrigin.ll,g.ll))}</b> dari ${esc(geoOrigin.label)}</div>`:'';
-  return `<div class="pp"><b style="font-size:14px">${esc(g.n)}</b><div style="margin:3px 0"><span class="code">${esc(g.k)}</span> ${esc(g.kc)}</div>${g.al?`<div>${esc(g.al)}</div>`:''}${g.hp?`<div>HP: ${esc(fmtPhone(g.hp))}</div>`:''}${dist}<div><a class="b p" href="https://www.google.com/maps/dir/?api=1&destination=${g.ll[0]},${g.ll[1]}" target="_blank" rel="noopener">Rute</a>${g.hp?`<a class="b" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">WhatsApp</a>`:''}<a class="b" href="#" data-pick="${esc(g.k)}">Detail lengkap</a></div></div>`;
+  return `<div class="pp"><b style="font-size:14px">${esc(g.n)}</b><div style="margin:3px 0"><span class="code">${esc(g.k)}</span> ${esc(g.kc)}</div>${tutup(g)?'<div><b>Gerai tutup</b></div>':''}${g.al?`<div>${esc(g.al)}</div>`:''}${g.hp?`<div>HP: ${esc(fmtPhone(g.hp))}</div>`:''}${dist}<div><a class="b p" href="https://www.google.com/maps/dir/?api=1&destination=${g.ll[0]},${g.ll[1]}" target="_blank" rel="noopener">Rute</a>${g.hp?`<a class="b" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">WhatsApp</a>`:''}<a class="b" href="#" data-pick="${esc(g.k)}">Detail lengkap</a></div></div>`;
 };
 function showG(g,m){gInfo.setContent('<div style="font:13px/1.45 system-ui,sans-serif">'+popupHtml(g)+'</div>');gInfo.open({map:gmap,anchor:m})}
 function loadGoogle(){
@@ -958,7 +964,7 @@ async function drawGoogle(fit){
   if(gOrigin){gOrigin.map=null;gOrigin=null}
   rows.forEach(g=>{
     const on=g.k===sel,pos={lat:g.ll[0],lng:g.ll[1]};
-    const pin=new PinElement({background:on?'#111111':'#c8102e',borderColor:'#ffffff',glyphColor:'#ffffff',scale:on?1.3:1});
+    const pin=new PinElement({background:on?'#111111':tutup(g)?'#8a8a8a':'#c8102e',borderColor:'#ffffff',glyphColor:'#ffffff',scale:on?1.3:1});
     const m=new AdvancedMarkerElement({map:gmap,position:pos,title:g.n+' ('+g.k+')',content:pin.element,zIndex:on?999:1});
     m.addListener('click',()=>showG(g,m));
     gMarkers.push(m);gByK[g.k]=m;
@@ -989,7 +995,7 @@ function drawLeaflet(fit){
   const rows=filtered().filter(g=>g.ll);
   rows.forEach(g=>{
     const on=g.k===sel;
-    const m=L.circleMarker(g.ll,{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#111':'#c8102e',fillOpacity:.9}).addTo(layer);
+    const m=L.circleMarker(g.ll,{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#111':tutup(g)?'#8a8a8a':'#c8102e',fillOpacity:.9}).addTo(layer);
     m.bindPopup(popupHtml(g),{maxWidth:280});markers[g.k]=m;
   });
   if(geoOrigin){
