@@ -998,15 +998,19 @@ function drawLeaflet(fit){
   setTimeout(()=>map.invalidateSize(),50);
   layer.clearLayers();markers={};
   if(originLayer){originLayer.remove();originLayer=null}
-  let nx=0;
+  let nx=0;const titik={};
   const rows=filtered().filter(g=>g.ll);
   rows.forEach(g=>{
     const on=g.k===sel;
     const m=L.circleMarker(g.ll,{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#111':tutup(g)?'#8a8a8a':'#c8102e',fillOpacity:.9}).addTo(layer);
     m.bindPopup(popupHtml(g),{maxWidth:280});markers[g.k]=m;
-    (g.ex||[]).filter(x=>x.ll&&x.s!=='TUTUP').forEach(x=>{nx++;
-      L.circleMarker(x.ll,{radius:7,color:'#1d1718',weight:2,fillColor:'#ffd60a',fillOpacity:1}).addTo(layer).bindPopup(`<div class="pp"><b style="font-size:14px">${esc(x.n)}</b><div>Express dari ${esc(g.n)} (${esc(g.k)})</div>${x.al?`<div>${esc(x.al)}</div>`:''}<div><a class="b p" href="${esc(exMaps(x))}" target="_blank" rel="noopener">Rute</a><a class="b" href="#" data-pick="${esc(g.k)}">Detail gerai</a></div></div>`,{maxWidth:280});
-    });
+    (g.ex||[]).filter(x=>x.ll&&x.s!=='TUTUP').forEach(x=>{nx++;const k=x.ll.join();(titik[k]=titik[k]||[]).push([x,g])});
+  });
+  /* satu titik bisa dipakai beberapa gerai (misalnya beda shift): semuanya tampil di satu popup */
+  Object.values(titik).forEach(d=>{
+    const isi=d.map(([x,g],i)=>`<div${i?' style="margin-top:10px;padding-top:10px;border-top:1px solid #e2e0e0"':''}><b style="font-size:14px">${esc(x.n)}</b><div>Express dari ${esc(g.n)} (${esc(g.k)})</div>${x.al?`<div>${esc(x.al)}</div>`:''}<a class="b" href="#" data-pick="${esc(g.k)}">Detail gerai</a></div>`).join('');
+    L.circleMarker(d[0][0].ll,{radius:7,color:'#1d1718',weight:2,fillColor:'#ffd60a',fillOpacity:1}).addTo(layer)
+      .bindPopup(`<div class="pp">${isi}<div><a class="b p" href="${esc(exMaps(d[0][0]))}" target="_blank" rel="noopener">Rute</a></div></div>`,{maxWidth:280});
   });
   if(geoOrigin){
     originLayer=L.circleMarker(geoOrigin.ll,{radius:10,color:'#fff',weight:3,fillColor:'#2563eb',fillOpacity:1}).addTo(map);
