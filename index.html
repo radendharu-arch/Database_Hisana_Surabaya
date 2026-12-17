@@ -250,6 +250,10 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
 .st.ok{background:var(--ok-soft);color:var(--ok)}.st.warn{background:var(--warn-soft);color:var(--warn)}.st.bad{background:var(--accent-soft);color:var(--bad)}
 .item .st{flex:none;font-size:11px;padding:1px 7px}
 #fStatus[hidden]+#fKontrak{grid-column:1/-1}
+.exl{display:grid;gap:0}
+.exr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.exr:first-child{border-top:0;padding-top:0}.exr:last-child{padding-bottom:0}
+.exr>div{min-width:0;overflow-wrap:anywhere}
 .lipat{border-top:1px solid var(--line)}
 .lipat summary{cursor:pointer;font-weight:700;font-size:13px;padding:12px 2px;min-height:44px;display:list-item}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}
@@ -524,6 +528,12 @@ function kontrakHtml(g){
   if(g.kt)b.push([tutup(g)?'Kontrak terakhir':'Masa kontrak',`${fmtTgl(g.kt.a)} s/d ${fmtTgl(g.kt.b)}${g.kt.nx?`<small>Kontrak berikutnya mulai ${fmtTgl(g.kt.nx)}</small>`:''}`]);
   return `<dl class="ktgrid">${b.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
+/* lokasi express: titik jualan tambahan milik gerai */
+const EXS={AKTIF:['Aktif','ok'],TUTUP:['Tutup','bad']};
+const exMaps=x=>x.ll?`https://www.google.com/maps/dir/?api=1&destination=${x.ll[0]},${x.ll[1]}`:isUrl(x.u)?x.u:x.al?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.al):'';
+function expressHtml(xs){
+  return `<div class="exl">${xs.map(x=>{const [t,c]=EXS[x.s]||['Perlu dicek','warn'],u=exMaps(x);return `<div class="exr"><div><b>${esc(x.n)}</b> <span class="st ${c}">${t}</span>${x.al?`<div class="muted">${esc(x.al)}</div>`:''}</div>${u?`<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">${ic('map')}${x.ll?'Rute':'Buka Maps'}</a>`:''}</div>`}).join('')}</div>`;
+}
 /* riwayat kontrak dan dokumen CV: hanya tampil setelah PIN benar */
 const JNS={GERAI:'Gerai',KOST:'Kost',EXPRESS:'Express',TAMBAHAN:'Tambahan',DAPUR:'Dapur'};
 function riwayatHtml(ks){
@@ -630,7 +640,7 @@ const dasar=g=>low([g.k,g.n,g.al,g.kc,g.id].join(' '));
 function lain(g){            /* [keterangan, teks yang dicari] di luar data dasar */
   const o=g.on||{};
   return [...(g.tm||[]).map(t=>[`${t[1]||'Tim'}: ${t[0]}`,t[0]+' '+HP_TXT(t[2])]),['HP gerai: '+fmtPhone(g.hp),HP_TXT(g.hp)],['HP kacab: '+fmtPhone(g.kp),HP_TXT(g.kp)],['Email: '+g.em,g.em],
-    ...['gf','gr','sf','tt'].filter(k=>o[k]).map(k=>[PF[k][0]+': '+(o[k][0]||o[k][1]),o[k][0]+' '+o[k][1]]),['Qpon: '+o.qp,o.qp],['ACI: '+o.aci,o.aci]];
+    ...['gf','gr','sf','tt'].filter(k=>o[k]).map(k=>[PF[k][0]+': '+(o[k][0]||o[k][1]),o[k][0]+' '+o[k][1]]),['Qpon: '+o.qp,o.qp],...(g.ex||[]).map(x=>['Express: '+x.n,x.n+' '+x.al]),['ACI: '+o.aci,o.aci]];
 }
 function kunci(){
   const q=low($('#q').value).trim();
@@ -688,7 +698,7 @@ function tandai(){
   const s=[...document.querySelectorAll('#detail .sec')];if(!s.length)return;
   const garis=$('#dnav').getBoundingClientRect().bottom+40,de=document.documentElement;
   const mentok=scrollY>0&&scrollY+innerHeight>=de.scrollHeight-4;
-  aktif((mentok?s[s.length-1]:s.find(x=>x.getBoundingClientRect().bottom>garis)||s[s.length-1]).id);
+  aktif((mentok?s[s.length-1]:s.find(x=>x.getBoundingClientRect().bottom>garis)||s[s.length-1]).id.replace('s-exp','s-ktr'));
 }
 addEventListener('scroll',tandai,{passive:true});
 ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,()=>{jKunci=false},{passive:true}));
@@ -736,9 +746,9 @@ $('#xlsBtn').onclick=()=>{
   const rows=filtered();if(!rows.length)return;
   const l=(g,k)=>g.on&&g.on[k]&&isUrl(g.on[k][2])?g.on[k][2]:'';
   /* data sensitif (KWH, CV, bank statement, legalitas, harga sewa, dokumen CV, PIN, dll.) sengaja tidak ikut */
-  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood','Status gerai','Tanggal buka','Sumber tanggal','Usia (tahun)','Di lokasi ini sejak','Kontrak mulai','Kontrak habis','Status kontrak'],
-    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf'),g.st===1?'Aktif':g.st===0?'Tutup':'',g.tb||'',g.tb?(g.ts?'Opening asli':'Perkiraan sewa pertama'):'',g.tb?Math.round(umurBln(g.tb)/1.2)/10:'',g.ls||'',g.kt?g.kt.a:'',g.kt?g.kt.b:'',adaKontrak()?KST[stKontrak(g)][0]:''])];
-  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28,12,13,22,12,18,13,13,16]));
+  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood','Status gerai','Lokasi express','Tanggal buka','Sumber tanggal','Usia (tahun)','Di lokasi ini sejak','Kontrak mulai','Kontrak habis','Status kontrak'],
+    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf'),g.st===1?'Aktif':g.st===0?'Tutup':'',(g.ex||[]).filter(x=>x.s!=='TUTUP').map(x=>x.n).join('; '),g.tb||'',g.tb?(g.ts?'Opening asli':'Perkiraan sewa pertama'):'',g.tb?Math.round(umurBln(g.tb)/1.2)/10:'',g.ls||'',g.kt?g.kt.a:'',g.kt?g.kt.b:'',adaKontrak()?KST[stKontrak(g)][0]:''])];
+  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28,12,34,13,22,12,18,13,13,16]));
   a.href=u;a.download=`Data_Gerai_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}_${rows.length}_gerai.xlsx`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
 };
@@ -848,7 +858,7 @@ function renderDetail(){
       ${ada(g.em)?`<div>Email</div><div><a ${mail(g.em)} title="Kirim email">${esc(g.em)}</a>${cpi(g.em,'email')}</div>`:''}</div>${g.hp||ada(g.kc)||ada(g.em)?'':'<div class="muted">Tidak ada data.</div>'}</section>
    <section class="card sec" id="s-tim"><h3>${ic('users')}Tim gerai (${g.tm.length})</h3>`;
   h+=g.tm.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th></tr></thead><tbody>${g.tm.map(t=>`<tr><td>${esc(t[0])}</td><td><span class="role${/Kepala/i.test(t[1])?' ka':''}">${esc(t[1])}</span></td><td class="n" style="white-space:nowrap">${wa(t[2],'HP '+t[0])}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Tidak ada data.</div>';
-  h+=`</section></div>${adaKontrak()||ktErr?`<section class="card sec span" id="s-ktr"><h3>${ic('cal')}Usia dan kontrak</h3>${ktErr?'<div class="msg bad" style="margin:0">Data kontrak belum bisa dibaca dari spreadsheet. Data lain tetap normal.</div>':kontrakHtml(g)}</section>`:''}<section class="card sec span" id="s-onl"><h3>${ic('bag')}Online food</h3>`;
+  h+=`</section></div>${adaKontrak()||ktErr?`<section class="card sec span" id="s-ktr"><h3>${ic('cal')}Usia dan kontrak</h3>${ktErr?'<div class="msg bad" style="margin:0">Data kontrak belum bisa dibaca dari spreadsheet. Data lain tetap normal.</div>':kontrakHtml(g)}</section>`:''}${g.ex&&g.ex.length?`<section class="card sec span" id="s-exp"><h3>${ic('store')}Lokasi express (${g.ex.length})</h3>${expressHtml(g.ex)}</section>`:''}<section class="card sec span" id="s-onl"><h3>${ic('bag')}Online food</h3>`;
   if(g.on)h+=platRows(g.on);
   else h+='<div class="muted">Tidak ada data.</div>';
   h+=`</section><section class="card sec span" id="s-sen"><h3>${ic('lock')}Data sensitif</h3><div class="sens" id="sensBox"></div></section></div>`;
@@ -992,18 +1002,22 @@ function drawLeaflet(fit){
   setTimeout(()=>map.invalidateSize(),50);
   layer.clearLayers();markers={};
   if(originLayer){originLayer.remove();originLayer=null}
+  let nx=0;
   const rows=filtered().filter(g=>g.ll);
   rows.forEach(g=>{
     const on=g.k===sel;
     const m=L.circleMarker(g.ll,{radius:on?10:7,color:'#fff',weight:2,fillColor:on?'#111':tutup(g)?'#8a8a8a':'#c8102e',fillOpacity:.9}).addTo(layer);
     m.bindPopup(popupHtml(g),{maxWidth:280});markers[g.k]=m;
+    (g.ex||[]).filter(x=>x.ll&&x.s!=='TUTUP').forEach(x=>{nx++;
+      L.circleMarker(x.ll,{radius:7,color:'#1d1718',weight:2,fillColor:'#ffd60a',fillOpacity:1}).addTo(layer).bindPopup(`<div class="pp"><b style="font-size:14px">${esc(x.n)}</b><div>Express dari ${esc(g.n)} (${esc(g.k)})</div>${x.al?`<div>${esc(x.al)}</div>`:''}<div><a class="b p" href="${esc(exMaps(x))}" target="_blank" rel="noopener">Rute</a><a class="b" href="#" data-pick="${esc(g.k)}">Detail gerai</a></div></div>`,{maxWidth:280});
+    });
   });
   if(geoOrigin){
     originLayer=L.circleMarker(geoOrigin.ll,{radius:10,color:'#fff',weight:3,fillColor:'#2563eb',fillOpacity:1}).addTo(map);
     originLayer.bindTooltip(geoOrigin.label,{direction:'top',offset:[0,-8]});
   }
   const pts=geoOrigin?[geoOrigin.ll,...nearest(5).map(x=>x.g.ll)]:rows.map(g=>g.ll);
-  $('#plotInfo').textContent=`${rows.length} gerai di peta`+(GMAPS_KEY&&gFailed?' · API key Google Maps ditolak, memakai peta Esri':'');
+  $('#plotInfo').textContent=`${rows.length} gerai${nx?` + ${nx} express (kuning)`:''} di peta`+(GMAPS_KEY&&gFailed?' · API key Google Maps ditolak, memakai peta Esri':'');
   if(fit&&pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:16});
 }
 async function drawMap(fit){
