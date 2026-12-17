@@ -224,12 +224,21 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
 .sbar .sisa.habis{color:var(--bad);font-weight:700}
 @media(max-width:700px){.sgrup{columns:1}}
 
-/* foto gerai */
-.foto{display:flex;gap:10px;overflow-x:auto;flex:1 1 100%;overscroll-behavior-x:contain}
-.foto a{flex:0 0 auto;height:200px;min-width:120px;max-width:100%;border-radius:12px;overflow:hidden;background:var(--surface2);border:1px solid var(--line)}
-.foto img{display:block;height:100%;width:auto;max-width:100%;object-fit:cover}
+/* foto gerai: nama, foto, alamat, tombol. Di layar lebar foto pindah ke kanan */
+.foto{display:flex;gap:10px;overflow-x:auto;min-width:0;overscroll-behavior-x:contain}
+.foto a{flex:0 0 auto;height:240px;max-width:100%;border-radius:12px;overflow:hidden;background:var(--surface2);border:1px solid var(--line)}
+.foto img{display:block;height:100%;width:auto;min-width:120px;max-width:100%;object-fit:cover}
 .foto:not(:has(a)){display:none}
-@media(max-width:520px){.foto a{height:170px}}
+.hero.adafoto{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.hero.adafoto .hero-main{display:contents}
+.hero.adafoto .foto{margin-top:16px}
+.hero.adafoto .acts{margin-top:18px}
+@media(min-width:640px){
+  .hero.adafoto{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;column-gap:28px}
+  .hero.adafoto .hero-main>*,.hero.adafoto .acts{grid-column:1}
+  .hero.adafoto .hero-main>.foto{grid-column:2;grid-row:1/5;margin:0;max-width:min(44vw,460px)}
+  .hero.adafoto .acts{align-self:end}
+}
 
 /* usia dan kontrak */
 .ktgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:16px 28px}
@@ -819,8 +828,8 @@ function renderDetail(){
   sensShown=sensShown&&sensShown.k===g.k?sensShown:null;
   const [la,lo]=g.ll||[];
   const dir=g.ll?`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`:'';
-  let h=`<div class="card hero">${g.ft&&g.ft.length?`<div class="foto">${g.ft.map((id,i)=>`<a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener" title="Buka foto"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000" alt="Foto ${i+1} ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></a>`).join('')}</div>`:''}
-    <div class="hero-main"><h2>${esc(g.n)}</h2><div class="hmeta"><span class="tag">${esc(g.k)}</span>${g.id?`<span>ID ${esc(g.id)}</span>`:''}${ada(g.kc)?`<span>${esc(g.kc)}</span>`:''}</div>${ada(g.al)?`<p class="addr">${esc(g.al)}${cpi(g.al,'alamat')}</p>`:''}</div>
+  let h=`<div class="card hero${g.ft&&g.ft.length?' adafoto':''}">
+    <div class="hero-main"><h2>${esc(g.n)}</h2><div class="hmeta"><span class="tag">${esc(g.k)}</span>${g.id?`<span>ID ${esc(g.id)}</span>`:''}${ada(g.kc)?`<span>${esc(g.kc)}</span>`:''}</div>${g.ft&&g.ft.length?`<div class="foto">${g.ft.map((id,i)=>`<a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener" title="Buka foto"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000" alt="Foto ${i+1} ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="const c=this.closest('.hero');this.parentElement.remove();if(!c.querySelector('.foto a'))c.classList.remove('adafoto')"></a>`).join('')}</div>`:''}${ada(g.al)?`<p class="addr">${esc(g.al)}${cpi(g.al,'alamat')}</p>`:''}</div>
     <div class="acts">${dir?`<a class="btn pri" href="${dir}" target="_blank" rel="noopener">${ic('nav')}Rute</a>`:''}${g.hp?`<a class="btn" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">${ic('phone')}WhatsApp</a>`:''}<button class="btn" type="button" id="cpBtn">${ic('copy')}<span>Salin<span class="xtra"> ringkasan</span></span></button></div></div>
   <div class="cards">
    <section class="card sec" id="s-lok"><h3>${ic('pin')}Lokasi</h3><div class="kv">
