@@ -224,6 +224,31 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
 .sbar .sisa.habis{color:var(--bad);font-weight:700}
 @media(max-width:700px){.sgrup{columns:1}}
 
+/* foto gerai */
+.foto{display:flex;gap:10px;overflow-x:auto;flex:1 1 100%;overscroll-behavior-x:contain}
+.foto a{flex:0 0 auto;height:200px;min-width:120px;max-width:100%;border-radius:12px;overflow:hidden;background:var(--surface2);border:1px solid var(--line)}
+.foto img{display:block;height:100%;width:auto;max-width:100%;object-fit:cover}
+.foto:not(:has(a)){display:none}
+@media(max-width:520px){.foto a{height:170px}}
+
+/* usia dan kontrak */
+.ktgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:16px 28px}
+.ktgrid dt{color:var(--mute);font-size:12.5px;margin:0 0 3px}
+.ktgrid dd{margin:0;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.ktgrid dd small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.ktgrid{margin:0}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap;background:var(--surface2);color:var(--mute)}
+.st.ok{background:var(--ok-soft);color:var(--ok)}.st.warn{background:var(--warn-soft);color:var(--warn)}.st.bad{background:var(--accent-soft);color:var(--bad)}
+.item .st{flex:none;font-size:11px;padding:1px 7px}
+#fKontrak{grid-column:1/-1}
+.lipat{border-top:1px solid var(--line)}
+.lipat summary{cursor:pointer;font-weight:700;font-size:13px;padding:12px 2px;min-height:44px;display:list-item}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}
+.lrow>div{min-width:0;overflow-wrap:anywhere}
+.lrow .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lrow b{font-weight:700}.lrow .muted{font-size:12.5px}
+.lipat+.sbar{margin-top:0}
+
 /* peta */
 .maphead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px 0}
 .maphead h3{margin:0;font-size:15px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink)}
@@ -288,7 +313,8 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
   .app[data-view=detail] .topnav.ada{display:flex}
   .step{flex:1}.step span{flex:1}
   .dnav{display:block;position:sticky;top:calc(var(--barh,59px) + 8px);z-index:10;padding:4px}
-  .jump{display:grid;grid-template-columns:repeat(5,auto)}
+  .jump{display:grid;grid-template-columns:repeat(6,auto)}
+  .jump button{font-size:12.5px}
   iframe.gm{flex:none;height:230px;min-height:0}
   .cpi{width:44px;height:44px;margin:-12px 0}
   .jump button{height:44px}.step .btn{width:44px;height:44px}
@@ -320,6 +346,7 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -360,7 +387,7 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
     <aside class="card side">
       <div class="side-head">
         <div class="field"><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Cari gerai, kru, no. HP, alamat" aria-label="Cari gerai" autocomplete="off"></div>
-        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option></select></div>
+        <div class="filters"><select id="fKacab" aria-label="Filter kacab"></select><select id="fUrut" aria-label="Urutkan daftar"><option value="">Urut: sheet</option><option value="n">Urut: nama</option><option value="k">Urut: kode</option><option value="h">Urut: kontrak habis</option><option value="b">Urut: terbaru buka</option></select><select id="fKontrak" aria-label="Filter status kontrak" hidden></select></div>
         <div class="stat"><span><span id="count"></span><button class="linkbtn" id="fClear" type="button" aria-label="Hapus filter" title="Hapus filter" hidden>Hapus filter</button></span><button class="btn sm" id="xlsBtn" type="button" title="Unduh daftar yang sedang tampil ke Excel" hidden><svg class="i"><use href="#i-down"/></svg>Excel</button></div>
       </div>
       <div id="list" role="listbox" aria-label="Daftar gerai"></div>
@@ -375,7 +402,7 @@ iframe.gm{width:100%;flex:1 1 auto;min-height:300px;border:1px solid var(--line)
         <div class="step" id="step" hidden><span id="posTxt"></span><button class="btn" id="prevBtn" type="button" aria-label="Gerai sebelumnya" title="Gerai sebelumnya"><svg class="i"><use href="#i-prev"/></svg></button><button class="btn" id="nextBtn" type="button" aria-label="Gerai berikutnya" title="Gerai berikutnya"><svg class="i"><use href="#i-next"/></svg></button></div>
       </div>
       <div class="card dnav" id="dnav" hidden>
-        <div class="jump" role="group" aria-label="Lompat ke bagian"><button type="button" data-j="s-lok">Lokasi</button><button type="button" data-j="s-kon">Kontak</button><button type="button" data-j="s-tim">Tim</button><button type="button" data-j="s-onl">Online</button><button type="button" data-j="s-sen">Sensitif</button></div>
+        <div class="jump" role="group" aria-label="Lompat ke bagian"><button type="button" data-j="s-lok">Lokasi</button><button type="button" data-j="s-kon">Kontak</button><button type="button" data-j="s-tim">Tim</button><button type="button" data-j="s-ktr">Kontrak</button><button type="button" data-j="s-onl">Online</button><button type="button" data-j="s-sen">Sensitif</button></div>
       </div>
       <section id="detail" class="main" hidden></section>
       <section id="mapView" class="card" hidden>
@@ -464,8 +491,42 @@ let gateOn=false,hashPending=!!location.hash.slice(1);
 
 const ada=v=>!/^[-\s]*$/.test(String(v==null?'':v));
 
+/* ---------- usia gerai dan kontrak ---------- */
+const SEGERA=90;   /* kontrak dianggap segera habis kalau sisa harinya segini atau kurang */
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const isTgl=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const fmtTgl=s=>isTgl(s)?`${+s.slice(8)} ${BLN[+s.slice(5,7)-1]} ${s.slice(0,4)}`:String(s||'');
+const hariIni=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const selisih=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const rp=n=>'Rp '+Number(n).toLocaleString('id-ID');
+function umurBln(tb){const t=hariIni();return Math.max(0,(+t.slice(0,4)-+tb.slice(0,4))*12+(+t.slice(5,7)-+tb.slice(5,7))-(t.slice(8)<tb.slice(8)?1:0))}
+function umurTxt(tb){if(tb>hariIni())return 'Belum buka';const n=umurBln(tb),y=Math.floor(n/12),b=n%12;return [y?y+' tahun':'',b?b+' bulan':''].filter(Boolean).join(' ')||'Kurang dari 1 bulan'}
+const KST={aktif:['Aktif','ok'],segera:['Segera habis','warn'],lewat:['Lewat','bad'],kosong:['Belum ada data','']};
+function stKontrak(g){if(!g.kt)return 'kosong';const n=selisih(hariIni(),g.kt.b);return n<0?'lewat':n<=SEGERA?'segera':'aktif'}
+const adaKontrak=()=>GERAI.some(g=>g.tb||g.kt);
+function kontrakHtml(g){
+  const st=stKontrak(g),[t,c]=KST[st],n=g.kt?selisih(hariIni(),g.kt.b):0;
+  const b=[];
+  if(g.tb)b.push(['Tanggal buka',`${fmtTgl(g.tb)}<small>${g.ts?'Tanggal opening':'Perkiraan dari sewa pertama'}</small>`],['Usia gerai',umurTxt(g.tb)]);
+  if(g.ls)b.push(['Di lokasi ini sejak',`${fmtTgl(g.ls)}<small>Pernah pindah lokasi</small>`]);
+  b.push(['Status kontrak',`<span class="st ${c}">${t}</span>${g.kt?`<small>${n<0?`Lewat ${-n} hari, perpanjangan belum tercatat`:n===0?'Habis hari ini':`Sisa ${n>365?(n/365.25).toFixed(1).replace('.',',')+' tahun':n+' hari'}`}</small>`:''}`]);
+  if(g.kt)b.push(['Masa kontrak',`${fmtTgl(g.kt.a)} s/d ${fmtTgl(g.kt.b)}${g.kt.nx?`<small>Kontrak berikutnya mulai ${fmtTgl(g.kt.nx)}</small>`:''}`]);
+  return `<dl class="ktgrid">${b.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+/* riwayat kontrak dan dokumen CV: hanya tampil setelah PIN benar */
+const JNS={GERAI:'Gerai',KOST:'Kost',EXPRESS:'Express',TAMBAHAN:'Tambahan',DAPUR:'Dapur'};
+function riwayatHtml(ks){
+  return `<details class="lipat"><summary>Riwayat kontrak (${ks.length})</summary>${ks.map(k=>`<div class="lrow"><div><b>${k.a||k.b?`${k.a?fmtTgl(k.a):'?'} s/d ${k.b?fmtTgl(k.b):'?'}`:'Tanggal tidak tercatat'}</b> <span class="role">${esc(JNS[k.j]||k.j)}</span></div><div class="r"><b>${k.h?rp(k.h)+(/bulanan/i.test(k.c)?'/bln':'/th'):''}</b></div><div>${esc(k.al)}${k.ow?`<div class="muted">Pemilik: ${esc(k.ow)}</div>`:''}${k.c?`<div class="muted">${esc(k.c)}</div>`:''}</div><div class="r muted">${k.t?'Total '+rp(k.t):''}</div></div>`).join('')}</details>`;
+}
+function dokumenHtml(ds,cv){
+  const t=hariIni();
+  return `<details class="lipat"><summary>Dokumen ${esc(cv||'CV')} (${ds.length})</summary>${ds.map(d=>{
+    const lewat=isTgl(d.e)&&d.e<t;
+    return `<div class="lrow"><div><b>${esc(d.d)}</b>${d.no?`<div><span class="val">${esc(d.no)}</span>${cpi(d.no,d.d)}</div>`:''}</div><div class="r muted">${esc(d.s)}</div><div class="muted">${[d.t?'Terbit '+esc(fmtTgl(d.t)):'',d.e?(isTgl(d.e)?`Berlaku s/d ${fmtTgl(d.e)}`:esc(d.e)):'',d.ahu?esc(d.ahu):'',d.pn?'Register PN '+esc(d.pn):'',d.c?esc(d.c):''].filter(Boolean).join('<br>')}</div><div class="r">${lewat?'<span class="st bad">Lewat</span>':''}</div></div>`}).join('')}</details>`;
+}
+
 /* ---------- data ---------- */
-let dataSig='',detailSig='';
+let dataSig='',detailSig='',ktErr='';
 function setData(arr){
   /* data sama dengan sebelumnya: jangan gambar ulang (PIN, peta, dan popup tetap utuh) */
   const sig=JSON.stringify(arr);
@@ -476,6 +537,10 @@ function setData(arr){
   const cur=$('#fKacab').value;
   $('#fKacab').innerHTML=`<option value="">Semua kacab (${kacabs.length})</option>`+kacabs.map(k=>`<option value="${esc(k)}">${esc(k)} (${GERAI.filter(g=>g.kc===k).length})</option>`).join('');
   if(kacabs.includes(cur))$('#fKacab').value=cur;
+  const ks=$('#fKontrak'),kcur=ks.value,jml={};GERAI.forEach(g=>{const s=stKontrak(g);jml[s]=(jml[s]||0)+1});
+  ks.hidden=!adaKontrak();$('#dnav [data-j=s-ktr]').hidden=!(adaKontrak()||ktErr);
+  ks.innerHTML='<option value="">Semua status kontrak</option>'+Object.keys(KST).filter(k=>jml[k]).map(k=>`<option value="${k}">Kontrak: ${KST[k][0].toLowerCase()} (${jml[k]})</option>`).join('');
+  ks.value=!ks.hidden&&jml[kcur]?kcur:'';
   if(sel&&!idx[low(sel)])sel=null;
   if(!sel&&hashPending){const hg=idx[location.hash.slice(1).toLowerCase()];if(hg){sel=hg.k;hashPending=false;setView('detail')}}
   renderMeta();renderList();
@@ -518,7 +583,7 @@ async function loadLive(){
       setData([]);showGate(j.locked?j.error:(had?'Kode akses berubah atau salah. Masukkan lagi.':''),j.locked||had);return;
     }
     if(!j.ok||!Array.isArray(j.gerai))throw new Error(j.error||'respons tidak valid');
-    liveOk=true;failed=false;lastSync=new Date();setData(j.gerai);
+    liveOk=true;failed=false;lastSync=new Date();ktErr=j.kontrak_error||'';setData(j.gerai);
   }catch(e){liveOk=false;failed=true;renderMeta();if(!GERAI.length){renderList();renderDetail()}console.warn('sinkron gagal',e)}
   finally{loading=false;$('#refreshBtn').disabled=false}
 }
@@ -531,7 +596,7 @@ $('#gateForm').addEventListener('submit',async e=>{
     if(j.ok&&Array.isArray(j.gerai)){
       accessCode=code;
       try{if($('#gateRem').checked)localStorage.setItem('hsr-code',code);else localStorage.removeItem('hsr-code')}catch(e){}
-      hideGate();liveOk=true;failed=false;lastSync=new Date();setData(j.gerai);
+      hideGate();liveOk=true;failed=false;lastSync=new Date();ktErr=j.kontrak_error||'';setData(j.gerai);
     }else showGate(j.error||'Kode akses salah',true);
   }catch(err){showGate('Tidak bisa menghubungi server. Coba lagi.',true)}
   finally{$('#gateGo').disabled=false}
@@ -558,20 +623,21 @@ function kunci(){
 }
 const alasan=(g,q)=>!q||dasar(g).includes(q)?'':(lain(g).find(x=>low(x[1]).includes(q))||[''])[0];
 function filtered(){
-  const q=kunci(),kc=$('#fKacab').value;
+  const q=kunci(),kc=$('#fKacab').value,ks=$('#fKontrak').value;
   const u=$('#fUrut').value,cmp=(a,b)=>String(a||'').localeCompare(String(b||''),'id',{numeric:true});
-  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
-  return u==='n'?f.sort((a,b)=>cmp(a.n,b.n)):u==='k'?f.sort((a,b)=>cmp(a.k,b.k)):f;
+  const f=GERAI.filter(g=>(!kc||g.kc===kc)&&(!ks||stKontrak(g)===ks)&&(!q||dasar(g).includes(q)||!!alasan(g,q)));
+  return u==='n'?f.sort((a,b)=>cmp(a.n,b.n)):u==='k'?f.sort((a,b)=>cmp(a.k,b.k)):u==='h'?f.sort((a,b)=>cmp(a.kt?a.kt.b:'9999',b.kt?b.kt.b:'9999')):u==='b'?f.sort((a,b)=>cmp(b.tb||'',a.tb||'')):f;
 }
 function renderList(){
   const rows=filtered();
   const q=kunci();
   $('#count').innerHTML=GERAI.length?(rows.length===GERAI.length?`<b>${rows.length}</b> gerai`:`<b>${rows.length}</b>/${GERAI.length} gerai`):'';
   $('#xlsBtn').hidden=!rows.length;
-  $('#fClear').hidden=!($('#q').value||$('#fKacab').value);
+  $('#fClear').hidden=!($('#q').value||$('#fKacab').value||$('#fKontrak').value);
+  const bdg=g=>{const s=stKontrak(g);return s==='segera'||s==='lewat'?`<span class="st ${KST[s][1]}">${s==='lewat'?'Kontrak lewat':selisih(hariIni(),g.kt.b)+' hari'}</span>`:''};
   let h;
   if(!GERAI.length)h=API_URL?(gateOn?'<div class="empty">Masukkan kode akses untuk melihat data.</div>':failed?'<div class="empty"><h3>Data gagal dimuat</h3>Cek koneksi, lalu tekan tombol muat ulang di atas.</div>':'<div class="empty">Memuat data dari Google Sheet...</div>'):'<div class="empty"><h3>Belum terhubung</h3>Isi <span class="code">API_URL</span> di file ini dengan alamat Web App Apps Script.</div>';
-  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div></div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
+  else h=rows.map(g=>`<div class="item" role="option" tabindex="0" data-k="${esc(g.k)}" aria-selected="${sel===g.k}"><div class="t"><b>${esc(g.n)}</b><small><span class="code">${esc(g.k)}</span><span>${esc(g.kc)}</span></small>${alasan(g,q)?`<small class="why"><span>${esc(alasan(g,q))}</span></small>`:''}</div>${bdg(g)}</div>`).join('')||'<div class="empty"><h3>Tidak ada hasil</h3>Coba kata kunci lain atau hapus filter.</div>';
   $('#list').innerHTML=h;
   renderPos();
 }
@@ -620,10 +686,11 @@ $('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.t
 function onFilter(){renderList();if(view==='map'){renderNear();drawMap(true)}}
 $('#q').addEventListener('input',onFilter);
 $('#fKacab').addEventListener('change',onFilter);
+$('#fKontrak').addEventListener('change',onFilter);
 try{$('#fUrut').value=localStorage.getItem('hsr-urut')||''}catch(e){}
 if($('#fUrut').selectedIndex<0)$('#fUrut').value='';
 $('#fUrut').addEventListener('change',()=>{try{localStorage.setItem('hsr-urut',$('#fUrut').value)}catch(e){}renderList();$('#list').scrollTop=0});
-$('#fClear').onclick=()=>{$('#q').value='';$('#fKacab').value='';onFilter();$('#list').scrollTop=0};
+$('#fClear').onclick=()=>{$('#q').value='';$('#fKacab').value='';$('#fKontrak').value='';onFilter();$('#list').scrollTop=0};
 
 /* ---------- unduh Excel (.xlsx) dari daftar yang sedang tampil ---------- */
 function buatXlsx(baris,lebar){
@@ -653,10 +720,10 @@ function buatXlsx(baris,lebar){
 $('#xlsBtn').onclick=()=>{
   const rows=filtered();if(!rows.length)return;
   const l=(g,k)=>g.on&&g.on[k]&&isUrl(g.on[k][2])?g.on[k][2]:'';
-  /* data sensitif (KWH, CV, bank statement, legalitas, PIN, dll.) sengaja tidak ikut */
-  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood'],
-    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf')])];
-  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28]));
+  /* data sensitif (KWH, CV, bank statement, legalitas, harga sewa, dokumen CV, PIN, dll.) sengaja tidak ikut */
+  const data=[['Kode','Nama gerai','Kacab','HP kacab','HP gerai','Email','Alamat','Koordinat','GMB','Link GoFood','Link GrabFood','Link ShopeeFood','Tanggal buka','Sumber tanggal','Usia (tahun)','Di lokasi ini sejak','Kontrak mulai','Kontrak habis','Status kontrak'],
+    ...rows.map(g=>[g.k,g.n,g.kc,fmtPhone(g.kp),fmtPhone(g.hp),g.em,g.al,g.ll?g.ll.join(', '):'',isUrl(g.gmb)?g.gmb:'',l(g,'gf'),l(g,'gr'),l(g,'sf'),g.tb||'',g.tb?(g.ts?'Opening asli':'Perkiraan sewa pertama'):'',g.tb?Math.round(umurBln(g.tb)/1.2)/10:'',g.ls||'',g.kt?g.kt.a:'',g.kt?g.kt.b:'',adaKontrak()?KST[stKontrak(g)][0]:''])];
+  const d=new Date(),a=document.createElement('a'),u=URL.createObjectURL(buatXlsx(data,[10,32,22,16,16,28,46,24,28,28,28,28,13,22,12,18,13,13,16]));
   a.href=u;a.download=`Data_Gerai_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}_${rows.length}_gerai.xlsx`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
 };
@@ -703,12 +770,12 @@ function renderSens(msg,bad){
     const baris=([k,v])=>`<div>${esc(k)}</div><div>${isUrl(v)?`<a class="btn sm" href="${esc(v)}" target="_blank" rel="noopener">${ic('file')}Buka ${esc(k)}</a>`:`<span class="val">${esc(v)}</span>${cpi(v,k)}`}</div>`;
     const kenal=GRUP.flatMap(x=>x[1]);
     const grup=[...GRUP.map(([t,ks])=>[t,ks.map(k=>rows.find(x=>x[0]===k)).filter(Boolean)]),['Lainnya',rows.filter(x=>!kenal.includes(x[0]))]].filter(x=>x[1].length);
-    box.innerHTML=`<div class="sgrup">${!grup.length?'<div class="muted">Tidak ada data sensitif untuk gerai ini.</div>':grup.map(([t,rs])=>`<section><h4>${t}</h4><div class="kv">${rs.map(baris).join('')}</div></section>`).join('')}</div>
+    box.innerHTML=`<div class="sgrup">${!grup.length?'<div class="muted">Tidak ada data sensitif untuk gerai ini.</div>':grup.map(([t,rs])=>`<section><h4>${t}</h4><div class="kv">${rs.map(baris).join('')}</div></section>`).join('')}</div>${sensShown.err?`<div class="msg bad" style="margin:0 0 12px">Data kontrak gagal dibaca: ${esc(sensShown.err)}</div>`:''}${sensShown.kontrak&&sensShown.kontrak.length?riwayatHtml(sensShown.kontrak):''}${sensShown.dokumen&&sensShown.dokumen.length?dokumenHtml(sensShown.dokumen,d.CV):''}
       <div class="sbar"><button class="btn sm" type="button" id="lockBtn">${ic('lock')}Kunci lagi</button><button class="btn sm" type="button" id="extBtn">Perpanjang</button><span class="sisa" id="sisa"></span></div>`;
     hitung();
     return;
   }
-  box.innerHTML=`<form id="pinForm" autocomplete="off"><input type="password" id="pinIn" inputmode="numeric" placeholder="Masukkan PIN" aria-label="PIN data sensitif" ${pinMem?'':'required'}><button class="btn pri" type="submit" id="pinGo">${ic('lock')}Tampilkan</button></form><div class="msg ${bad?'bad':'muted'}" id="pinMsg">${esc(msg||'Jenis KWH, CV, bank statement, legalitas, ID PLN, ID PDAM, ID internet, rekening, username dan PIN akun online.')}</div>`;
+  box.innerHTML=`<form id="pinForm" autocomplete="off"><input type="password" id="pinIn" inputmode="numeric" placeholder="Masukkan PIN" aria-label="PIN data sensitif" ${pinMem?'':'required'}><button class="btn pri" type="submit" id="pinGo">${ic('lock')}Tampilkan</button></form><div class="msg ${bad?'bad':'muted'}" id="pinMsg">${esc(msg||'Jenis KWH, CV, bank statement, legalitas, ID PLN, ID PDAM, ID internet, rekening, username dan PIN akun online, riwayat kontrak dan harga sewa, dokumen CV.')}</div>`;
 }
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='pinForm')return;
@@ -721,7 +788,7 @@ document.addEventListener('submit',async e=>{
     if(j.need_code){setData([]);showGate('Sesi berakhir. Masukkan kode akses lagi.',true);return}
     if(!j.ok){pinMem=null;renderSens(j.error||'Gagal',true);return}
     pinMem=pin;clearTimeout(pinTimer);pinTimer=setTimeout(()=>{pinMem=null},300000);
-    sensShown={k:g.k,data:j.data||{}};
+    sensShown={k:g.k,data:j.data||{},kontrak:j.kontrak,dokumen:j.dokumen,err:j.kontrak_error};
     mulaiHitung();renderSens();
   }catch(err){renderSens('Tidak bisa menghubungi server. Coba lagi.',true)}
 });
@@ -752,7 +819,7 @@ function renderDetail(){
   sensShown=sensShown&&sensShown.k===g.k?sensShown:null;
   const [la,lo]=g.ll||[];
   const dir=g.ll?`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`:'';
-  let h=`<div class="card hero">
+  let h=`<div class="card hero">${g.ft&&g.ft.length?`<div class="foto">${g.ft.map((id,i)=>`<a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener" title="Buka foto"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000" alt="Foto ${i+1} ${esc(g.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></a>`).join('')}</div>`:''}
     <div class="hero-main"><h2>${esc(g.n)}</h2><div class="hmeta"><span class="tag">${esc(g.k)}</span>${g.id?`<span>ID ${esc(g.id)}</span>`:''}${ada(g.kc)?`<span>${esc(g.kc)}</span>`:''}</div>${ada(g.al)?`<p class="addr">${esc(g.al)}${cpi(g.al,'alamat')}</p>`:''}</div>
     <div class="acts">${dir?`<a class="btn pri" href="${dir}" target="_blank" rel="noopener">${ic('nav')}Rute</a>`:''}${g.hp?`<a class="btn" href="https://wa.me/${esc(g.hp)}" target="_blank" rel="noopener">${ic('phone')}WhatsApp</a>`:''}<button class="btn" type="button" id="cpBtn">${ic('copy')}<span>Salin<span class="xtra"> ringkasan</span></span></button></div></div>
   <div class="cards">
@@ -766,7 +833,7 @@ function renderDetail(){
       ${ada(g.em)?`<div>Email</div><div><a ${mail(g.em)} title="Kirim email">${esc(g.em)}</a>${cpi(g.em,'email')}</div>`:''}</div>${g.hp||ada(g.kc)||ada(g.em)?'':'<div class="muted">Tidak ada data.</div>'}</section>
    <section class="card sec" id="s-tim"><h3>${ic('users')}Tim gerai (${g.tm.length})</h3>`;
   h+=g.tm.length?`<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jabatan</th><th>WhatsApp</th></tr></thead><tbody>${g.tm.map(t=>`<tr><td>${esc(t[0])}</td><td><span class="role${/Kepala/i.test(t[1])?' ka':''}">${esc(t[1])}</span></td><td class="n" style="white-space:nowrap">${wa(t[2],'HP '+t[0])}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Tidak ada data.</div>';
-  h+=`</section></div><section class="card sec span" id="s-onl"><h3>${ic('bag')}Online food</h3>`;
+  h+=`</section></div>${adaKontrak()||ktErr?`<section class="card sec span" id="s-ktr"><h3>${ic('cal')}Usia dan kontrak</h3>${ktErr?'<div class="msg bad" style="margin:0">Data kontrak belum bisa dibaca dari spreadsheet. Data lain tetap normal.</div>':kontrakHtml(g)}</section>`:''}<section class="card sec span" id="s-onl"><h3>${ic('bag')}Online food</h3>`;
   if(g.on)h+=platRows(g.on);
   else h+='<div class="muted">Tidak ada data.</div>';
   h+=`</section><section class="card sec span" id="s-sen"><h3>${ic('lock')}Data sensitif</h3><div class="sens" id="sensBox"></div></section></div>`;
